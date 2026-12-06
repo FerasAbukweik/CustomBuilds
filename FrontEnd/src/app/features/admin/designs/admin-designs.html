@@ -1,0 +1,59 @@
+<main class="page">
+  <h1>Controller designs</h1>
+  @if (draft; as design) {
+    <cb-design-editor
+      [design]="design"
+      [saving]="saving()"
+      [error]="editError()"
+      (saved)="save()"
+      (cancelled)="draft = null"
+    />
+  } @else {
+    <div class="mb-5 flex gap-2" role="group" aria-label="Controller platform">
+      @for (controller of platforms; track controller.type) {
+        <button
+          class="action-pill aria-pressed:bg-graphite aria-pressed:text-on-graphite"
+          [disabled]="saving()"
+          [attr.aria-pressed]="platform() === controller.type"
+          (click)="platform.set(controller.type)"
+        >
+          {{ controller.label }}
+        </button>
+      }
+    </div>
+    @if (loading() && !visible().length) {
+      <cb-loading-indicator label="Loading designs…" />
+    } @else if (error()) {
+      <div class="panel" role="alert">
+        {{ error() }} <button type="button" (click)="load()">Retry</button>
+      </div>
+    } @else {
+      <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        @for (design of visible(); track design.id) {
+          <li class="panel flex flex-col">
+            <cb-controller-preview class="mx-auto w-full max-w-56" [controllerType]="design.preview.platform" [designOptions]="design.preview.options" />
+            <h2>{{ design.name }}</h2>
+            <p class="text-sm text-muted">{{ design.description }}</p>
+            <div class="mt-auto flex items-center justify-between gap-3 pt-3">
+              <span class="text-sm font-semibold" [class.text-price]="design.published">{{
+                design.published ? 'Published' : 'Hidden'
+              }}</span>
+              <button
+                type="button"
+                class="action-pill"
+                [attr.aria-label]="'Edit ' + design.name"
+                [disabled]="saving()"
+                (click)="edit(design)"
+              >
+                Edit
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+      @if (catalog.adminHasMore()) {
+        <div visable [hidden]="loading()" (visable)="load(undefined, true)" class="h-px" aria-hidden="true"></div>
+      }
+    }
+  }
+</main>

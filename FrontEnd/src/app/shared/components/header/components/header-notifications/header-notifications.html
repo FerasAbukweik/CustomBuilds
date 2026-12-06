@@ -1,0 +1,72 @@
+<button
+  #trigger
+  type="button"
+  class="notification-trigger header-icon-button"
+  aria-label="Notifications"
+  aria-controls="header-notifications"
+  [attr.aria-expanded]="open()"
+  (click)="toggle()"
+>
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0" />
+  </svg>
+</button>
+
+<section
+  id="header-notifications"
+  class="notification-panel frosted-glass"
+  aria-labelledby="notifications-title"
+  [hidden]="!open()"
+>
+  <h2 id="notifications-title" class="notification-heading">Notifications</h2>
+  @if (signedIn()) {
+    <ul>
+      @for (item of items(); track item.id) {
+        <li [class.unread]="item.unread">
+          <a [routerLink]="['/order', item.orderId]" (click)="closeWithKeyboard()"><strong>{{ item.title }}</strong></a>
+          @if (item.unread) {
+            <span class="unread-label">Unread</span>
+          }
+          <p>{{ item.description }}</p>
+          <small>{{ item.time | date:'short' }}</small>
+        </li>
+      } @empty {
+        @if (!notifications.hasMore()) {
+          <li>No notifications yet.</li>
+        }
+      }
+      @if (notifications.loading()) {
+        <li><cb-loading-indicator label="Loading notifications…" [compact]="true" /></li>
+      }
+      @if (open() && notifications.hasMore() && !error()) {
+        <li visable [hidden]="notifications.loading()" (visable)="loadMore()" class="!p-0 h-px" aria-hidden="true"></li>
+      }
+    </ul>
+    @if (error()) {
+      <p role="alert">{{ error() }}</p>
+      <button type="button" (click)="loadMore()">Retry</button>
+    }
+  } @else {
+    <div class="grid justify-items-center gap-3 px-3 pt-2 pb-3 text-center text-sm">
+      <p>Log in to view your notifications.</p>
+      <button
+        type="button"
+        class="inline-flex min-h-9 items-center justify-center rounded-full border border-glass-edge/70 bg-navigation-surface px-5 text-xs font-semibold text-field-focus shadow-sm transition-colors hover:bg-surface-raised/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-focus"
+        aria-haspopup="dialog"
+        (click)="requestLogin()"
+      >
+        Log in
+      </button>
+    </div>
+  }
+</section>

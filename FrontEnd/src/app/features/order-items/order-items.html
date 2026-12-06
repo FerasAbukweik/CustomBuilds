@@ -1,0 +1,66 @@
+<main class="page">
+  @if (!accountEmail()) {
+    <cb-order-sign-in />
+  } @else if (orderError()) {
+    <p class="panel text-sm text-error" role="alert">{{ orderError() }}</p>
+  } @else if (order(); as order) {
+    <section class="receipt">
+      <div class="surface-frame receipt-cover">
+        <div class="receipt-copy">
+          <span class="category-label">Order {{ order.id }}</span>
+          <h1>Order Items</h1>
+          <div class="action-row">
+            <a class="action-pill action-pill-primary" [routerLink]="['/orders', order.id]"
+              >Track your order</a
+            >
+            <a class="action-pill" routerLink="/accessories">Continue shopping</a>
+          </div>
+        </div>
+        @if (order.items[selectedIndex()]; as selected) {
+          <figure class="receipt-image media-well">
+            @if (selected.controllerType; as platform) {
+            <cb-controller-preview class="w-full" [controllerType]="platform" [layers]="selected.layers ?? []" />
+          } @else {
+            <img [src]="selected.image" [alt]="selected.name" />
+          }
+          </figure>
+        }
+      </div>
+      <aside class="panel receipt-details">
+        <h2>Order Breakdown</h2>
+        @for (l of order.items; track $index; let i = $index) {
+          <button
+            type="button"
+            class="receipt-item"
+            [attr.aria-pressed]="selectedIndex() === i"
+            (click)="selectedIndex.set(i)"
+          >
+            <span class="thumbnail media-well">@if (l.controllerType; as platform) {
+            <cb-controller-preview class="w-full" [controllerType]="platform" [layers]="l.layers ?? []" />
+          } @else {
+            <img [src]="l.image" alt="" />
+          }</span>
+            <span class="item-copy">
+              <strong>{{ l.name }}</strong>
+              @if (l.details; as details) {
+                <span>{{ details }}</span>
+              }
+              <b>{{ l.qty }} × {{ l.itemPrice | currency }}</b>
+            </span>
+          </button>
+        }
+        <p>
+          Delivery <b>{{ order.delivery | currency }}</b>
+        </p>
+        <h2>
+          Total
+          <span class="text-price">{{ order.total | currency }}</span>
+        </h2>
+      </aside>
+    </section>
+  } @else {
+    <cb-storefront-empty heading="Order not found">
+      <a class="action-pill action-pill-primary" routerLink="/orders">View orders</a>
+    </cb-storefront-empty>
+  }
+</main>

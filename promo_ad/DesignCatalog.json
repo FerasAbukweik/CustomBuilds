@@ -1,0 +1,130 @@
+{
+  "playstation": [
+    {
+      "id": "yotei",
+      "name": "Yotei",
+      "description": "Black artwork and gold accents on a white shell, with original white buttons and black thumbsticks.",
+      "finishes": {
+        "Front shell": "Yotei"
+      }
+    },
+    {
+      "id": "prismx-white",
+      "name": "PrismX White",
+      "description": "White face buttons and a white D-pad bring out the lines of the geometric shell.",
+      "finishes": {
+        "Front shell": "PrismX",
+        "Action buttons": "Ultra White",
+        "D-pad": "Ultra White"
+      }
+    },
+    {
+      "id": "mw4",
+      "name": "MW4",
+      "description": "A black-and-yellow graphic shell with Shadow Grey controls and black center trim.",
+      "finishes": {
+        "Front shell": "MW4",
+        "Action buttons": "Shadow Grey",
+        "D-pad": "Shadow Grey",
+        "Center trim": "Black"
+      }
+    },
+    {
+      "id": "carbon-ember",
+      "name": "Carbon Ember",
+      "description": "Carbon weave meets a black touchpad, with a fine orange ring around each stick.",
+      "finishes": {
+        "Front shell": "Carbon",
+        "Touchpad": "Black",
+        "Rings": "Orange"
+      }
+    },
+    {
+      "id": "silver-hologram",
+      "name": "Silver Hologram",
+      "description": "A holographic silver shell with dark grey controls and a black touchpad.",
+      "finishes": {
+        "Front shell": "Silver Hologram",
+        "Action buttons": "Shadow Grey",
+        "D-pad": "Shadow Grey",
+        "Touchpad": "Black"
+      }
+    },
+    {
+      "id": "prismx-navy",
+      "name": "PrismX Navy",
+      "description": "A geometric shell paired with navy face buttons, D-pad and center trim.",
+      "finishes": {
+        "Front shell": "PrismX",
+        "Action buttons": "Navy Blue",
+        "D-pad": "Navy Blue",
+        "Center trim": "Navy Blue"
+      }
+    },
+    {
+      "id": "blue-current",
+      "name": "Blue Current",
+      "description": "A cobalt shell with deep navy trim and crisp white face buttons.",
+      "finishes": {
+        "Front shell": "Cobalt Blue",
+        "Center trim": "Navy Blue",
+        "Action buttons": "Ultra White"
+      }
+    },
+    {
+      "id": "frostline",
+      "name": "Frostline",
+      "description": "A Titan Silver shell with shadow-grey controls, trim and touchpad, finished with black thumbsticks.",
+      "finishes": {
+        "Front shell": "Titan Silver",
+        "Center trim": "Shadow Grey",
+        "Action buttons": "Shadow Grey",
+        "D-pad": "Shadow Grey",
+        "Share / Options": "Shadow Grey",
+        "Touchpad": "Shadow Grey"
+      }
+    }
+  ],
+  "xbox": [
+    {
+      "id": "bf6-phantom",
+      "name": "BF6 Phantom",
+      "description": "A BF6 Phantom shell with black Share and Options buttons, triggers, and bumpers.",
+      "finishes": {
+        "Front shell": "BF6 Phantom",
+        "Share / Options": "Standard Black",
+        "Triggers & bumpers": "Standard Black"
+      }
+    },
+    {
+      "id": "afterburn",
+      "name": "Afterburn",
+      "description": "Orange face buttons stand out against a carbon shell and a black D-pad.",
+      "finishes": {
+        "Front shell": "Carbon",
+        "Action buttons": "Orange",
+        "D-pad": "Black"
+      }
+    },
+    {
+      "id": "ultraviolet",
+      "name": "Ultraviolet",
+      "description": "Matte purple wraps around black face buttons and a bright white D-pad.",
+      "finishes": {
+        "Front shell": "Purple Matt",
+        "Action buttons": "Black",
+        "D-pad": "White"
+      }
+    },
+    {
+      "id": "alpine",
+      "name": "Alpine",
+      "description": "A matte green shell with white buttons and a matching white D-pad.",
+      "finishes": {
+        "Front shell": "Green Matt",
+        "Action buttons": "White",
+        "D-pad": "White"
+      }
+    }
+  ]
+}

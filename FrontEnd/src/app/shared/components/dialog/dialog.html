@@ -1,0 +1,15 @@
+<dialog
+  #surface
+  class="overflow-auto overscroll-contain border-glass-edge p-0 text-ink"
+  [class]="surfaceClasses()"
+  [attr.aria-label]="label()"
+  (click)="onSurfaceClick($event)"
+  (close)="closed.emit()"
+>
+  <div [class]="padded() ? 'p-5 sm:p-7' : ''">
+    @if (showHeading()) {
+      <h2 class="mb-4 text-xl font-bold">{{ label() }}</h2>
+    }
+    <ng-content />
+  </div>
+</dialog>

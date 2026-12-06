@@ -1,0 +1,135 @@
+@reference '../../../styles.css';
+
+:host {
+  @apply block;
+}
+
+.photo-studio {
+  --parts-inset: 7px;
+  @apply grid;
+  grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: clamp(12px, 2vw, 28px);
+  padding: 0 var(--gutter) clamp(12px, 2vh, 22px);
+}
+
+.preview {
+  @apply min-w-0 min-h-0 grid;
+  grid-template-rows: minmax(min-content, 1fr) auto minmax(0, 1fr);
+}
+
+.preview h1 {
+  align-self: center;
+  margin: 0;
+  padding-block: 8px;
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  text-wrap: balance;
+}
+
+.controller-layers {
+  width: min(100%, 700px, 82dvh);
+}
+
+.preview-view-controls button[aria-pressed='true'] {
+  @apply border-graphite bg-graphite text-on-graphite;
+}
+
+.configuration {
+  @apply grid;
+  grid-template-columns: clamp(106px, 10vw, 154px) minmax(0, 1fr);
+  @apply min-h-0 overflow-hidden;
+  padding: 0;
+}
+
+.parts {
+  padding: var(--parts-inset);
+}
+
+.parts button {
+  padding: 9px 7px;
+  border-radius: calc(var(--radius-panel) - var(--parts-inset) - 1px);
+  font-size: 0.73rem;
+  line-height: 1.2;
+}
+
+.photo-studio button:focus-visible,
+.build-summary summary:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 1px;
+}
+
+@media (min-width: 850px) and (min-height: 580px) {
+  :host {
+    flex: 1;
+    @apply min-h-0;
+  }
+  .photo-studio {
+    @apply h-full min-h-0;
+  }
+}
+
+@media (max-width: 849px) {
+  .photo-studio {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 10px;
+  }
+  .preview {
+    grid-template-rows: auto auto;
+  }
+  .preview h1 {
+    font-size: clamp(1.45rem, 5vw, 2.1rem);
+  }
+  .controller-layers {
+    width: min(100%, 37dvh, 420px);
+  }
+  .configuration {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .build-options {
+    min-block-size: 14rem;
+    max-block-size: clamp(14rem, 40dvh, 22rem);
+  }
+  .summary-panel {
+    background: var(--color-surface-raised);
+    backdrop-filter: none;
+  }
+  .parts {
+    @apply flex-row;
+    border-inline-end: 0;
+    @apply border-b border-graphite/10;
+    --parts-inset: 6px;
+  }
+  .parts button {
+    @apply grid justify-items-center gap-1 text-center;
+    width: 76px;
+  }
+}
+
+@media (min-width: 850px) and (height < 580px) {
+  .photo-studio {
+    grid-template-rows: minmax(28rem, 1fr) auto;
+  }
+}
+
+@media (min-width: 850px) and (max-height: 690px) {
+  .controller-layers {
+    width: min(100%, 64dvh);
+  }
+}
+
+@media (max-width: 849px) and (max-height: 755px) {
+  .controller-layers {
+    width: min(100%, 27dvh);
+  }
+
+  .preview h1 {
+    padding-block: 4px;
+  }
+
+  .parts button {
+    padding-block: 4px;
+  }
+}

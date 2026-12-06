@@ -1,0 +1,68 @@
+@for (row of rows(); track row.route) {
+  <section class="mb-2 last:mb-0" [attr.aria-label]="row.title">
+    <header class="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0">
+      <h2 class="mb-0">{{ row.title }}</h2>
+      <div class="flex items-center gap-2">
+        <a
+          class="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-slate-ink hover:underline"
+          [routerLink]="row.route"
+          [attr.aria-label]="'Browse all ' + row.title.toLowerCase()"
+          >View all →</a
+        >
+        @if (row.items.length > 1) {
+          <button
+            type="button"
+            class="grid size-9 place-items-center p-0"
+            [attr.aria-label]="'Previous ' + row.title.toLowerCase()"
+            (click)="scrollRow(track, -1)"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="grid size-9 place-items-center p-0"
+            [attr.aria-label]="'Next ' + row.title.toLowerCase()"
+            (click)="scrollRow(track, 1)"
+          >
+            →
+          </button>
+        }
+      </div>
+    </header>
+    <div
+      #track
+      class="grid min-w-0 auto-cols-[clamp(11rem,43%,25rem)] grid-flow-col gap-3 overflow-x-auto overscroll-x-contain px-1 py-1.5 snap-x snap-mandatory [scroll-padding-inline:0.25rem]"
+    >
+      @for (pick of row.items; track pick.queryParams?.design ?? pick.route) {
+        <a
+          class="surface-frame group grid snap-start grid-rows-[auto_1fr] hover:border-accent"
+          [routerLink]="pick.route"
+          [queryParams]="pick.queryParams"
+        >
+          <div
+            class="flex h-28 justify-center bg-linear-to-br from-canvas-light to-studio-cool p-3 sm:h-32"
+          >
+            @if (pick.preview; as preview) {
+              <cb-controller-preview class="w-full max-w-40 self-center" [controllerType]="preview.platform" [designOptions]="preview.options" />
+            } @else {
+              <img class="size-full object-contain" [src]="pick.image" alt="" loading="lazy" />
+            }
+          </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 px-4 py-3">
+            <strong class="text-sm">{{ pick.name }}</strong>
+            @if (pick.price !== null) {
+              <span class="text-sm font-semibold text-price">{{ pick.price | currency }}</span>
+            }
+          </div>
+        </a>
+      }
+      @if (row.route === '/accessories' && hasMoreAccessories() && !loadError()) {
+        <div visable [hidden]="loadingAccessories()" (visable)="loadMoreAccessories()" class="size-px snap-start" aria-hidden="true"></div>
+      }
+    </div>
+    @if (row.route === '/accessories' && loadError()) {
+      <p class="text-sm text-error" role="alert">{{ loadError() }}</p>
+      <button type="button" class="action-pill" (click)="loadMoreAccessories()">Retry</button>
+    }
+  </section>
+}

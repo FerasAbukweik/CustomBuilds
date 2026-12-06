@@ -1,0 +1,90 @@
+<main class="page">
+  <a
+    class="mb-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-muted hover:text-accent-text hover:underline"
+    routerLink="/cart"
+  >
+    <span aria-hidden="true">←</span> Back to cart
+  </a>
+  <h1>Checkout</h1>
+  @if (saving()) {
+    <p role="status">Placing your order…</p>
+  } @else if (store.loading() && !itemCount()) {
+    <cb-loading-indicator label="Loading your cart…" />
+  } @else if (orderError() && !itemCount()) {
+    <p role="alert" class="text-error">{{ orderError() }}</p>
+  } @else if (!itemCount()) {
+    <cb-storefront-empty heading="Your cart is empty">
+      <a class="action-pill action-pill-primary" routerLink="/customize">Customize a controller</a>
+      <a class="action-pill" routerLink="/accessories">Browse accessories</a>
+    </cb-storefront-empty>
+  } @else {
+    <div
+      class="grid items-start gap-5 min-[900px]:grid-cols-[minmax(0,1fr)_clamp(18.5rem,28vw,25rem)] min-[900px]:gap-7"
+    >
+      <section class="panel checkout-panel" aria-label="Checkout details">
+        @if (hasUnavailableItems()) {
+          <h2>Some items are unavailable</h2>
+          <p class="text-muted">Remove unavailable items from your cart before checking out.</p>
+          <a class="action-pill action-pill-primary" routerLink="/cart">Review cart</a>
+        } @else if (!accountEmail()) {
+          <h2>Log in to checkout</h2>
+          <p class="text-muted">Log in or create an account to place and track your order.</p>
+          <button
+            class="action-pill action-pill-primary"
+            type="button"
+            (click)="showAuth.set(true)"
+          >
+            Log in
+          </button>
+        } @else {
+          <cb-checkout-steps
+            [accountEmail]="accountEmail()!"
+            [subtotal]="store.total()"
+            [(address)]="address"
+            [(delivery)]="delivery"
+            [(step)]="step"
+            [error]="orderError()"
+            (paymentContinued)="orderError.set('')"
+            (placed)="finish()"
+          />
+        }
+      </section>
+      <cb-order-summary
+        class="min-[900px]:sticky min-[900px]:top-5"
+        [subtotal]="store.total()"
+        [delivery]="delivery()"
+      >
+        <ul summary-items class="mb-4 grid gap-3 text-sm">
+          @for (item of store.items(); track item.key) {
+            <li class="flex items-baseline justify-between gap-3">
+              <span class="min-w-0 wrap-anywhere"
+                >{{ item.name }}
+                <span class="whitespace-nowrap text-muted">× {{ item.qty }}</span></span
+              >
+              <strong class="shrink-0 text-price">{{ item.price * item.qty | currency }}</strong>
+            </li>
+          }
+          @if (store.loadingMore()) {
+            <li><cb-loading-indicator label="Loading more items…" [compact]="true" /></li>
+          }
+          @if (pageError()) {
+            <li>
+              <p role="alert" class="text-error">{{ pageError() }}</p>
+              <button type="button" class="action-pill" (click)="loadMore()">Retry</button>
+            </li>
+          } @else if (store.hasMore()) {
+            <li visable [hidden]="store.loading() || store.loadingMore()" (visable)="loadMore()" class="h-px" aria-hidden="true"></li>
+          }
+        </ul>
+      </cb-order-summary>
+    </div>
+  }
+</main>
+
+@if (showAuth() && !accountEmail() && itemCount() && !hasUnavailableItems()) {
+  <cb-account-dialog
+    [checkout]="{ itemCount: itemCount(), subtotal: store.total() }"
+    (closed)="showAuth.set(false)"
+    (authenticated)="showAuth.set(false)"
+  />
+}

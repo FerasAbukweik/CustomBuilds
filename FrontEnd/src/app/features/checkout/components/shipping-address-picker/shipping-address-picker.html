@@ -1,0 +1,79 @@
+<fieldset class="mb-4 mt-5 min-w-0">
+  <legend class="mb-2 text-sm font-semibold">Shipping address</legend>
+
+  <div class="max-h-64 overflow-y-auto overscroll-contain rounded-xl" [class.p-1]="addresses().length > 0">
+    <div class="grid gap-2.5 sm:grid-cols-2">
+      @for (saved of addresses(); track saved.id) {
+        <div
+          class="flex min-h-16 min-w-0 items-center rounded-xl border border-divider bg-surface-raised/65 transition-colors hover:border-graphite/55 has-checked:border-accent-strong has-checked:bg-accent/10"
+        >
+          <label class="flex min-w-0 flex-1 cursor-pointer items-start gap-3 p-3 text-sm">
+            <input
+              class="mt-0.5 shrink-0 accent-accent-strong"
+              type="radio"
+              name="shipping-address"
+              [checked]="!showEntry() && address() === saved.text"
+              (change)="choose(saved.text)"
+            />
+            <span class="min-w-0 whitespace-pre-line wrap-anywhere">{{ saved.text }}</span>
+          </label>
+          <button
+            class="mr-1.5 grid size-10 shrink-0 place-items-center rounded-full border-0 bg-transparent p-0 text-xl leading-none text-muted hover:bg-accent/10 hover:text-accent-text disabled:opacity-40"
+            type="button"
+            [attr.aria-label]="'Disable address: ' + saved.text"
+            [disabled]="removing()"
+            (click)="disable(saved)"
+          ><span aria-hidden="true">×</span></button>
+        </div>
+      }
+    </div>
+    @if (!loaded() && !error()) {
+      <div visable [hidden]="loading()" (visable)="loadMore()" class="h-px" aria-hidden="true"></div>
+    }
+  </div>
+
+  @if (full()) {
+    <p class="my-2 text-sm text-muted">You have 6 saved addresses. Disable one to add a new address.</p>
+  } @else if (addresses().length) {
+    <label
+      class="my-2 flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-divider bg-surface-raised/50 px-3 text-sm font-semibold transition-colors hover:border-graphite/55 has-checked:border-solid has-checked:border-accent-strong has-checked:bg-accent/10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent-strong"
+    >
+      <input
+        class="accent-accent-strong"
+        type="radio"
+        name="shipping-address"
+        [checked]="showEntry()"
+        (change)="addNew()"
+      />
+      <span>Add a new address</span>
+    </label>
+  }
+
+  @if (loading()) {
+    <cb-loading-indicator label="Loading previous addresses…" [compact]="true" />
+  }
+  @if (error()) {
+    <div class="my-2 flex flex-wrap items-center gap-2 text-sm">
+      <p class="m-0 text-error" role="alert">{{ error() }}</p>
+      <button class="action-pill" type="button" (click)="loadMore()">Retry</button>
+    </div>
+  }
+  @if (disableError()) {
+    <p class="my-2 text-sm text-error" role="alert">{{ disableError() }}</p>
+  }
+
+  @if (showEntry()) {
+    <textarea
+      #streetAddress
+      class="min-h-24 w-full resize-y rounded-xl border border-divider bg-surface-raised/80 px-3 py-2.5 text-base"
+      aria-label="Street address"
+      autocomplete="shipping street-address"
+      rows="3"
+      maxlength="300"
+      placeholder="Street, building, apartment, city"
+      [value]="address()"
+      (input)="enter(streetAddress.value)"
+      required
+    ></textarea>
+  }
+</fieldset>

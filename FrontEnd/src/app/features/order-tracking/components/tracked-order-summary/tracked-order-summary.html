@@ -1,0 +1,53 @@
+@let order = purchase();
+<aside class="panel" aria-labelledby="tracked-items">
+  <h2 id="tracked-items">In your order</h2>
+  @if (order.items[0]; as featured) {
+    <div class="media-well mb-3 h-40 rounded-2xl">
+      @if (featured.controllerType; as platform) {
+            <cb-controller-preview class="w-full" [controllerType]="platform" [layers]="featured.layers ?? []" />
+          } @else {
+            <img [src]="featured.image" alt="" class="p-4" />
+          }
+    </div>
+  }
+  <ul class="divide-y divide-graphite/10">
+    @for (item of order.items; track $index) {
+      <li class="flex items-start gap-3 py-3">
+        <span class="media-well size-11 shrink-0 rounded-lg"
+          >@if (item.controllerType; as platform) {
+            <cb-controller-preview class="w-full" [controllerType]="platform" [layers]="item.layers ?? []" />
+          } @else {
+            <img [src]="item.image" alt="" class="p-1"
+        />
+          }</span>
+        <div class="min-w-0 flex-1 text-sm">
+          <strong class="block wrap-anywhere">{{ item.name }}</strong>
+          <span class="text-xs text-muted">Qty {{ item.qty }}</span>
+        </div>
+        <span class="shrink-0 text-sm font-semibold tabular-nums">{{ item.total | currency }}</span>
+      </li>
+    }
+  </ul>
+  <dl class="mt-2 grid gap-2 border-t border-graphite/10 pt-4 text-sm">
+    <div class="flex justify-between gap-2">
+      <dt class="text-muted">Subtotal</dt>
+      <dd>{{ order.total - order.delivery | currency }}</dd>
+    </div>
+    <div class="flex justify-between gap-2">
+      <dt class="text-muted">Delivery</dt>
+      <dd>{{ order.delivery ? (order.delivery | currency) : 'Free' }}</dd>
+    </div>
+    <div
+      class="mt-2 flex justify-between gap-2 border-t border-graphite/10 pt-3 text-base font-bold"
+    >
+      <dt>Total</dt>
+      <dd class="text-price">{{ order.total | currency }}</dd>
+    </div>
+  </dl>
+  <a
+    class="action-pill mt-5 w-full gap-2 bg-glass-surface text-sm hover:bg-surface-raised"
+    [routerLink]="['/order', order.id]"
+  >
+    View order items <span aria-hidden="true">→</span>
+  </a>
+</aside>

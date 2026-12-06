@@ -1,0 +1,12 @@
+<div class="hero-film" [class.hero-film-letterboxed]="platform().id === ControllerType.Xbox">
+  <video
+    id="film"
+    [src]="platform().media.video"
+    muted
+    playsinline
+    loop
+    preload="auto"
+    aria-hidden="true"
+    [poster]="platform().media.poster"
+  ></video>
+</div>

@@ -1,0 +1,168 @@
+<main class="page">
+  @if (loadingError()) {
+    <p class="text-error" role="alert">{{ loadingError() }}</p>
+  }
+  <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="mb-2">Orders</h1>
+      <p class="text-sm text-muted">Fulfillment queue · {{ count() }} orders</p>
+    </div>
+    <button type="button" class="action-pill action-pill-primary text-sm" (click)="exportOrders()">
+      Export CSV
+    </button>
+  </header>
+
+  <section class="mb-5 grid gap-3 sm:grid-cols-3" aria-label="Fulfillment summary">
+    <article class="panel">
+      <span class="category-label">In the workshop</span
+      ><strong class="mt-2 block text-2xl">{{
+        (stageCounts().get(OrderStatus.Placed) ?? 0) +
+          (stageCounts().get(OrderStatus.Preparing) ?? 0)
+      }}</strong>
+      <p class="mb-0 text-sm text-muted">
+        {{ stageCounts().get(OrderStatus.Placed) ?? 0 }} waiting ·
+        {{ stageCounts().get(OrderStatus.Preparing) ?? 0 }} preparing
+      </p>
+    </article>
+    <article class="panel">
+      <span class="category-label">In transit</span
+      ><strong class="mt-2 block text-2xl">{{
+        stageCounts().get(OrderStatus.Shipped) ?? 0
+      }}</strong>
+      <p class="mb-0 text-sm text-muted">
+        {{ stageCounts().get(OrderStatus.Delivered) ?? 0 }} delivered
+      </p>
+    </article>
+    <article class="panel">
+      <span class="category-label">Workshop order value</span
+      ><strong class="mt-2 block text-2xl text-price">{{ queueTotal() | currency }}</strong>
+      <p class="mb-0 text-sm text-muted">Orders placed and preparing</p>
+    </article>
+  </section>
+
+  <section class="panel" aria-label="Order list">
+    <div class="mb-4 flex flex-wrap gap-1.5" role="group" aria-label="Fulfillment status">
+      <button
+        type="button"
+        class="min-h-11 px-3 text-xs aria-pressed:bg-graphite aria-pressed:text-on-graphite"
+        [attr.aria-pressed]="stageFilter() === null"
+        (click)="stageFilter.set(null)"
+      >
+        All <span class="ms-1 opacity-75">{{ count() }}</span>
+      </button>
+      @for (status of orderStatuses; track status) {
+        <button
+          type="button"
+          class="min-h-11 px-3 text-xs aria-pressed:bg-graphite aria-pressed:text-on-graphite"
+          [attr.aria-pressed]="stageFilter() === status"
+          (click)="stageFilter.set(status)"
+        >
+          {{ orderStatusText[status].label }}
+          <span class="ms-1 opacity-75">{{ stageCounts().get(status) ?? 0 }}</span>
+        </button>
+      }
+    </div>
+    <div class="mb-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+      <label class="grid gap-1 text-xs font-semibold text-muted"
+        >Search orders
+        <input
+          #search
+          type="search"
+          placeholder="Order ID, customer, or item"
+          class="min-w-0 bg-surface-raised/75 text-base font-normal text-ink"
+          (input)="query.set(search.value)"
+          maxlength="150"
+        />
+      </label>
+      <label class="grid gap-1 text-xs font-semibold text-muted"
+        >Placed on or after
+        <input
+          #date
+          type="date"
+          class="min-w-0 bg-surface-raised/75 text-base font-normal text-ink"
+          (input)="fromDate.set(date.value)"
+        />
+      </label>
+    </div>
+    <div
+      class="hidden grid-cols-[1fr_1.25fr_1.55fr_1fr_.75fr_auto] gap-3 px-3 py-2 text-xs font-semibold text-muted xl:grid"
+      aria-hidden="true"
+    >
+      <span>Order ID</span><span>Customer</span><span>Items</span><span>Status</span
+      ><span>Total</span><span>Action</span>
+    </div>
+    <ul
+      class="divide-y divide-graphite/10 overflow-hidden rounded-2xl border border-glass-edge bg-surface-raised/40"
+    >
+      @for (order of visibleOrders(); track order.id) {
+        <li
+          class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-3 xl:grid-cols-[1fr_1.25fr_1.55fr_1fr_.75fr_auto]"
+        >
+          <span class="text-sm font-semibold wrap-anywhere"
+            >{{ order.id
+            }}<span class="block text-xs font-normal text-muted">{{
+              order.placedAt | date: 'MMM d, y'
+            }}</span></span
+          >
+          <span class="row-start-2 text-sm xl:row-auto">{{
+            order.customer?.name ?? 'Account unavailable'
+          }}</span>
+          <span class="col-span-2 flex min-w-0 items-center gap-2 text-sm xl:col-span-1">
+            <span class="media-well grid size-10 shrink-0 place-items-center rounded-lg p-1">
+              @if (order.items[0].controllerType; as platform) {
+                <cb-controller-preview class="w-full" [controllerType]="platform" [layers]="order.items[0].layers ?? []" />
+              } @else {
+                <img [src]="order.items[0].image" alt="" />
+              }
+            </span>
+            <span
+              >{{ order.items[0].name }}
+              @if (order.items.length > 1) {
+                <small class="text-muted">+{{ order.items.length - 1 }}</small>
+              }
+            </span>
+          </span>
+          <span
+            class="col-start-2 row-start-2 justify-self-end rounded-full bg-canvas-light px-2 py-1 text-xs font-semibold xl:col-auto xl:row-auto xl:justify-self-start"
+            [class.text-accent-text]="order.stage < OrderStatus.Shipped"
+            [class.text-price]="order.stage === OrderStatus.Delivered"
+            >{{ orderStatusText[order.stage].label }}</span
+          >
+          <strong
+            class="col-start-2 row-start-1 justify-self-end text-sm text-price xl:col-auto xl:row-auto xl:justify-self-start"
+            >{{ order.total | currency }}</strong
+          >
+          <button
+            type="button"
+            class="action-pill col-span-2 text-xs xl:col-span-1"
+            [attr.aria-label]="'View order ' + order.id"
+            (click)="openOrder(order.id)"
+          >
+            View order
+          </button>
+        </li>
+      } @empty {
+        @if (!listError() && (!loaded() || loadingPage())) {
+          <li><cb-loading-indicator label="Loading orders…" [compact]="true" /></li>
+        } @else if (!listError()) {
+          <li class="p-6 text-center text-sm text-muted">No orders match these filters.</li>
+        }
+      }
+    </ul>
+    @if (listError()) {
+      <p class="mt-4 text-sm text-error" role="alert">{{ listError() }}</p>
+      <button type="button" class="action-pill" (click)="loadMore()">Retry</button>
+    } @else if ((!loaded() || remaining() > 0) && !applyingFilters()) {
+      <div visable [hidden]="loadingPage()" (visable)="loadMore()" class="h-px" aria-hidden="true"></div>
+    }
+  </section>
+</main>
+
+@if (selected(); as order) {
+  <cb-fulfillment-drawer
+    [order]="order"
+    [error]="actionError()"
+    (closed)="selectedId.set(null)"
+    (advance)="changeStage($event.stage, $event)"
+  />
+}

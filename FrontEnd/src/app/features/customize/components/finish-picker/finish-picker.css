@@ -1,0 +1,28 @@
+@reference '../../../../../styles.css';
+
+.finish-grid {
+  @apply grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.color-grid .swatch {
+  max-width: 48px;
+  @apply rounded-full;
+}
+.finish[aria-pressed='true'] .swatch {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
+
+@media (max-width: 849px) {
+  .finish-grid {
+    grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  }
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 1px;
+}

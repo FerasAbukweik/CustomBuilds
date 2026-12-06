@@ -1,0 +1,43 @@
+@let design = draft();
+<form class="panel mx-auto grid max-w-3xl gap-5" (ngSubmit)="submit()">
+  <h2>Edit design</h2>
+  <fieldset class="grid min-w-0 gap-4" [disabled]="saving()">
+    <cb-controller-preview class="mx-auto w-full max-w-56" [controllerType]="design.preview.platform" [designOptions]="design.preview.options" />
+    <label class="grid gap-1 text-sm font-semibold"
+      >Design name<input required maxlength="100" name="name" [(ngModel)]="design.name"
+    /></label>
+    <label class="grid gap-1 text-sm font-semibold"
+      >Description<textarea
+        class="rounded-xl border border-divider bg-surface-raised p-3 font-normal"
+        required
+        maxlength="600"
+        rows="3"
+        name="description"
+        [(ngModel)]="design.description"
+      ></textarea>
+    </label>
+    <label class="flex items-center gap-2 text-sm font-semibold"
+      ><input type="checkbox" name="published" [(ngModel)]="design.published" /> Show on
+      storefront</label
+    >
+    <label class="flex items-center gap-2 text-sm font-semibold">
+      <input type="checkbox" name="selected" [(ngModel)]="design.selected" />
+      Feature in the controller studio
+    </label>
+  </fieldset>
+  @if (error()) {
+    <p role="alert" class="text-error">{{ error() }}</p>
+  }
+  <div class="flex flex-wrap gap-2">
+    <button
+      type="submit"
+      class="action-pill action-pill-primary"
+      [disabled]="saving() || !design.name.trim() || !design.description.trim()"
+    >
+      {{ saving() ? 'Saving…' : 'Save changes' }}
+    </button>
+    <button type="button" class="action-pill" [disabled]="saving()" (click)="cancelled.emit()">
+      Cancel
+    </button>
+  </div>
+</form>

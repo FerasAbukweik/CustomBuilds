@@ -1,0 +1,172 @@
+<main class="page">
+  @if (!accountEmail()) {
+    <cb-order-sign-in />
+  } @else if (!id()) {
+    <h1>Orders</h1>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      @for (order of orders(); track order.id) {
+        <li class="surface-frame">
+          <a
+            class="flex min-h-28 items-center gap-4 p-4 hover:bg-surface-raised/45 focus-visible:-outline-offset-4"
+            [routerLink]="['/orders', order.id]"
+          >
+            @if (order.items[0]; as item) {
+              <span class="media-well size-16 shrink-0 rounded-xl">
+                @if (item.controllerType; as platform) {
+            <cb-controller-preview class="w-full" [controllerType]="platform" [layers]="item.layers ?? []" />
+          } @else {
+            <img [src]="item.image" alt="" class="p-1" />
+          }
+              </span>
+            }
+            <span class="grid min-w-0 flex-1 gap-1">
+              <strong>Order #{{ order.id }}</strong>
+              @if (order.placedAt) {
+                <span class="text-sm text-muted">{{ order.placedAt | date: 'MMM d, y' }}</span>
+              }
+              <span class="text-sm font-semibold text-accent-text">{{
+                orderStatusText[order.stage].label
+              }}</span>
+            </span>
+            <span class="shrink-0 text-sm font-semibold text-price">{{
+              order.total | currency
+            }}</span>
+          </a>
+        </li>
+      } @empty {
+        @if (!orderError() && !orderService.loadingOrders() && orderService.remainingOrders() === 0) {
+          <li class="col-span-full">
+            <cb-storefront-empty [heading]="search() ? 'No matching orders' : 'You haven’t placed any orders yet'">
+              <a class="action-pill action-pill-primary" routerLink="/customize"
+                >Customize a controller</a
+              >
+              <a class="action-pill" routerLink="/accessories">Browse accessories</a>
+            </cb-storefront-empty>
+          </li>
+        }
+      }
+    </ul>
+    @if (orderError()) {
+      <p class="mt-4 text-sm text-error" role="alert">{{ orderError() }}</p>
+      <button type="button" class="action-pill" (click)="loadMore()">Retry</button>
+    } @else if (orderService.loadingOrders()) {
+      <cb-loading-indicator label="Loading your orders…" />
+    }
+    @if (!orderError() && orderService.remainingOrders() !== 0) {
+      <div visable [hidden]="orderService.loadingOrders()" (visable)="loadMore()" class="h-px" aria-hidden="true"></div>
+    }
+  } @else if (orderError()) {
+    <p class="panel text-sm text-error" role="alert">{{ orderError() }}</p>
+  } @else if (order(); as order) {
+    @let active = order.stage;
+    @let tracking = shipment();
+    <a
+      routerLink="/orders"
+      class="mb-4 inline-flex items-center gap-2 rounded-full px-2 py-1 text-sm font-semibold text-muted hover:text-ink"
+    >
+      <span aria-hidden="true">←</span> Orders
+    </a>
+    <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="mb-2">Track your order</h1>
+        <p class="text-sm text-muted">
+          Order #{{ order.id }}
+          @if (order.placedAt) {
+            · Placed {{ order.placedAt | date: 'MMMM d, y' }}
+          }
+        </p>
+      </div>
+    </header>
+
+    <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
+      <div class="grid min-w-0 gap-5">
+        <section class="surface-frame" aria-labelledby="tracking-status">
+          <div
+            class="border-b border-graphite/10 bg-surface-raised/25 p-5 sm:p-7"
+            aria-live="polite"
+          >
+            <h2 id="tracking-status" class="mb-2 text-2xl">{{ orderStatusText[active].label }}</h2>
+            <p class="font-semibold text-muted">{{ orderStatusText[active].details }}</p>
+          </div>
+
+          <ol aria-label="Order progress" class="grid gap-4 p-5 sm:grid-cols-4 sm:gap-0 sm:p-7">
+            @for (status of orderStatuses; track status; let i = $index; let last = $last) {
+              <li
+                class="relative grid grid-cols-[2.5rem_1fr] items-center gap-3 sm:grid-cols-1 sm:justify-items-center sm:text-center"
+                [attr.aria-current]="status === active ? 'step' : null"
+              >
+                @if (!last) {
+                  <span
+                    aria-hidden="true"
+                    class="absolute start-[19px] top-5 h-[calc(100%+1rem)] w-0.5 sm:start-1/2 sm:h-0.5 sm:w-full"
+                    [class.bg-graphite]="status < active"
+                    [class.bg-divider]="status >= active"
+                  ></span>
+                }
+                <span
+                  class="relative grid size-10 place-items-center rounded-full border text-sm font-semibold"
+                  [class]="
+                    status < active
+                      ? 'border-graphite bg-graphite text-on-graphite'
+                      : status === active
+                        ? 'border-selection bg-canvas-light text-accent-text ring-2 ring-selection/25'
+                        : 'border-divider bg-canvas-light text-muted'
+                  "
+                  aria-hidden="true"
+                  >{{ status < active ? '✓' : i + 1 }}</span
+                >
+                <div class="grid gap-0.5 bg-transparent leading-tight">
+                  <span class="text-sm font-semibold" [class.text-muted]="status > active">{{
+                    orderStatusText[status].label
+                  }}</span>
+                  @if (status === OrderStatus.Placed && order.placedAt) {
+                    <span class="text-xs text-muted">{{ order.placedAt | date: 'MMM d' }}</span>
+                  }
+                </div>
+              </li>
+            }
+          </ol>
+
+          @if (tracking && active >= OrderStatus.Shipped) {
+            <div
+              class="mx-5 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-glass-edge bg-surface-raised/55 p-4 sm:mx-7 sm:mb-7"
+            >
+              <div>
+                <span class="category-label">Carrier</span>
+                <strong class="text-sm">{{ tracking.carrier }}</strong>
+              </div>
+              <div class="min-w-0">
+                <span class="category-label">Tracking number</span>
+                <code class="text-sm break-all">{{ tracking.trackingNumber }}</code>
+              </div>
+              <button
+                type="button"
+                class="action-pill action-pill-primary text-sm"
+                (click)="copyTrackingNumber()"
+              >
+                Copy number
+              </button>
+              <span class="w-full text-xs text-muted empty:hidden" role="status">{{
+                copyFeedback()
+              }}</span>
+            </div>
+          }
+        </section>
+
+        @if (!tracking) {
+          <p class="px-2 text-sm text-muted">
+            Tracking details will appear here when they’re available.
+          </p>
+        }
+      </div>
+
+      <cb-tracked-order-summary [order]="order" />
+    </div>
+  } @else if (loadingOrders()) {
+    <cb-loading-indicator label="Loading your order…" />
+  } @else {
+    <cb-storefront-empty heading="No order to track">
+      <a class="action-pill action-pill-primary" routerLink="/orders">View orders</a>
+    </cb-storefront-empty>
+  }
+</main>

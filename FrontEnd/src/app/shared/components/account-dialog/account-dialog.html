@@ -1,0 +1,22 @@
+<cb-dialog #dialog [label]="dialogLabel()" [wide]="true" [padded]="false" (closed)="closed.emit()">
+  <div class="grid md:grid-cols-[clamp(20rem,42vw,36rem)_minmax(0,1fr)]">
+    <div class="relative h-[clamp(4rem,13dvh,7rem)] w-full self-start overflow-hidden md:h-auto md:aspect-square">
+      <img
+        class="absolute inset-0 size-full object-cover object-[54%_45%]"
+        [src]="platform.data().media.editorial"
+        alt=""
+        width="1280"
+        height="720"
+      />
+    </div>
+    <div class="flex min-w-0 flex-col bg-canvas-light px-4 pt-3 pb-4 sm:px-5 md:min-h-0 md:bg-transparent md:p-5 md:[contain:size] lg:p-7">
+      <cb-account-form
+        class="contents"
+        [checkout]="checkout()"
+        [dialogLabel]="dialogLabel()"
+        (dismissed)="dialog.close()"
+        (authenticated)="dialog.close(); authenticated.emit()"
+      />
+    </div>
+  </div>
+</cb-dialog>

@@ -1,0 +1,105 @@
+<main class="page">
+  <header class="surface-frame catalog-cover grid grid-cols-[1fr_.85fr] items-stretch">
+    <div class="catalog-title flex flex-col justify-center px-[clamp(16px,4vw,64px)] py-4">
+      <h1 class="mb-3">
+        <span class="category-label mb-2">{{ data().name }}</span> Accessories
+      </h1>
+      <p class="text-sm text-muted">{{ accessories().length }} products</p>
+    </div>
+    <img [src]="data().media.editorial" alt="" fetchpriority="high" />
+  </header>
+  <div class="toolbar my-5 flex items-center justify-between gap-2">
+    <div
+      class="chips flex min-w-0 gap-1 overflow-x-auto overscroll-x-contain rounded-full border border-glass-edge bg-navigation-surface p-1 frosted-glass"
+      role="group"
+      aria-label="Accessory categories"
+    >
+      @for (g of groups(); track g) {
+        <button
+          class="min-h-10 shrink-0 rounded-full border-0 bg-transparent px-3 py-2 text-xs aria-pressed:bg-graphite aria-pressed:text-on-graphite aria-pressed:shadow-sm"
+          type="button"
+          [attr.aria-pressed]="group() === g"
+          (click)="group.set(g)"
+        >
+          {{ g }}
+        </button>
+      }
+    </div>
+    <button
+      aria-label="Sort by price, low to high"
+      title="Sort by price"
+      class="sort shrink-0 aria-pressed:bg-graphite aria-pressed:text-on-graphite max-sm:size-11 max-sm:justify-center max-sm:p-0 flex items-center gap-2 rounded-full border-glass-edge bg-navigation-surface text-xs"
+      [attr.aria-pressed]="sort()"
+      (click)="sort.set(!sort())"
+    >
+      <svg
+        class="size-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        aria-hidden="true"
+      >
+        <path d="M3 6h17M3 12h12M3 18h7" />
+      </svg>
+      <span class="max-sm:sr-only">{{ sort() ? 'Price: low to high' : 'Sort by price' }}</span>
+    </button>
+  </div>
+  @if (error()) {
+    <p class="my-4 text-sm text-error" role="alert">{{ error() }}</p>
+    <button class="action-pill" type="button" (click)="loadMore(false)">Retry</button>
+  }
+  <section class="products grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Accessories">
+    @for (p of products(); track p.id) {
+      <article class="surface-frame product-card flex flex-col">
+        <a class="product-details" [routerLink]="['/accessories', p.id]">
+          <div class="product-media media-well">
+            <img [src]="p.image" alt="" />
+          </div>
+          <div
+            class="product-caption grid grid-cols-[1fr_auto] items-baseline gap-x-2 gap-y-1 px-5 pt-4"
+          >
+            <span class="category-label">{{ p.category }}</span>
+            <h2>{{ p.name }}</h2>
+            <strong class="text-price tabular-nums">{{ p.price | currency }}</strong>
+          @if (p.inCartQty > 0) {
+            <span class="col-span-full text-xs font-semibold text-muted">{{ p.inCartQty }} in your cart</span>
+          }
+          </div>
+        </a>
+        <div class="product-actions mt-auto grid grid-cols-2 gap-2 p-5 pt-4">
+          <a
+            class="action-pill"
+            [routerLink]="['/accessories', p.id]"
+            [attr.aria-label]="'View ' + p.name"
+            >View accessory</a
+          >
+          <button
+            type="button"
+            class="action-pill action-pill-primary add-accessory"
+            [attr.aria-label]="'Add ' + p.name + ' to cart'"
+            (click)="addToCart(p)"
+          >
+            Add to cart
+          </button>
+        </div>
+      </article>
+    } @empty {
+      @if (!error() && !loading()) {
+        <div class="panel empty-state" role="status"><h2>No matching accessories</h2></div>
+      }
+    }
+    @if (loading() && !error()) {
+      <cb-loading-indicator label="Loading accessories…" class="col-span-full" />
+    }
+    @if (hasMore() && !error()) {
+      <div visable [hidden]="loading()" (visable)="loadMore()" class="h-px" aria-hidden="true"></div>
+    }
+  </section>
+  <aside
+    class="panel shop-banner backdrop-filter-none inset-shadow-none mt-7 grid justify-items-center gap-4 bg-charcoal py-9 text-center text-white"
+  >
+    <h2>Build your own {{ data().name }}</h2>
+    <a class="action-pill" routerLink="/customize">Customize a controller</a>
+  </aside>
+</main>

@@ -1,0 +1,49 @@
+<div class="grid gap-2">
+  <span class="text-sm font-semibold">{{ label() }}</span>
+  <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-divider bg-surface-raised/60 p-3">
+    @if (preview(); as source) {
+      <img
+        [src]="source"
+        [alt]="label() + ' preview'"
+        class="media-well size-16 shrink-0 rounded-xl border border-divider object-contain p-1"
+      />
+    }
+
+    <div class="grid min-w-0 flex-1 justify-items-start gap-1.5">
+      <input
+        #file
+        hidden
+        type="file"
+        accept="image/webp,image/jpeg,image/png"
+        [disabled]="disabled()"
+        (change)="choose(file)"
+      />
+      <button
+        type="button"
+        class="action-pill action-pill-primary min-h-10 gap-2 text-sm"
+        [disabled]="disabled()"
+        (click)="file.click()"
+      >
+        <svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+        </svg>
+        {{ preview() ? 'Replace image' : 'Choose image' }}
+      </button>
+      <span class="text-xs text-muted">WebP, JPEG or PNG · Max 5 MB</span>
+    </div>
+
+    @if (preview()) {
+      <button
+        type="button"
+        class="action-pill min-h-10 text-sm"
+        [disabled]="disabled()"
+        (click)="remove()"
+      >
+        Remove
+      </button>
+    }
+  </div>
+  @if (error()) {
+    <p class="text-sm text-error" role="alert">{{ error() }}</p>
+  }
+</div>

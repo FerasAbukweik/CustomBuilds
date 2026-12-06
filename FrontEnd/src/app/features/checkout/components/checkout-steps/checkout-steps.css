@@ -1,0 +1,27 @@
+@reference '../../../../../styles.css';
+
+.checkout-step:first-child {
+  @apply border-t-0 pt-0;
+}
+
+.checkout-step h3 button {
+  @apply w-full rounded-xl border-transparent bg-surface-raised/65 text-start text-sm;
+}
+.checkout-step h3 button:disabled {
+  @apply bg-transparent text-muted;
+}
+.checkout-step label {
+  @apply my-3 grid gap-1.5 text-sm font-semibold;
+}
+.checkout-step input:not([type='radio']) {
+  @apply w-full rounded-xl bg-surface-raised/80 font-normal;
+}
+.checkout-step label:has([type='radio']) {
+  @apply flex items-center gap-2;
+}
+.checkout-step input[type='radio'] {
+  @apply accent-graphite;
+}
+.checkout-step button:not(h3 button) {
+  @apply border-graphite bg-graphite text-sm text-on-graphite;
+}

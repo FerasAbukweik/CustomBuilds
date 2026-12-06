@@ -1,0 +1,42 @@
+@reference '../../../../styles.css';
+
+:host {
+  @apply mt-auto block;
+}
+
+footer {
+  @apply border-t border-glass-edge bg-navigation-surface text-ink;
+}
+
+.footer-inner {
+  @apply mx-auto w-full max-w-[88rem] px-[clamp(16px,3.5vw,56px)];
+}
+
+.footer-body {
+  @apply grid gap-7 py-[clamp(24px,3.5vw,48px)] sm:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)];
+}
+
+.footer-links {
+  @apply grid grid-cols-2 gap-4;
+}
+
+.footer-links h2 {
+  @apply mb-1 text-sm font-bold text-ink;
+}
+
+.footer-links a {
+  @apply inline-flex min-h-10 items-center text-sm text-muted underline-offset-4 hover:text-accent-text hover:underline;
+}
+
+.footer-links a.current {
+  @apply font-semibold text-accent-text underline;
+}
+
+.footer-brand:focus-visible,
+.footer-links a:focus-visible {
+  @apply rounded-sm outline-2 outline-offset-4 outline-field-focus;
+}
+
+.footer-bottom {
+  @apply border-t border-graphite/15 py-4 text-xs text-muted;
+}

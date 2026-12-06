@@ -1,0 +1,94 @@
+<header class="w-full flex items-center justify-between gap-4 py-1" data-purpose="site-navigation">
+  <!-- Brand Identity / Lockup -->
+  <div class="flex items-center gap-2.5 shrink-0" data-purpose="brand-logo">
+    <img
+      class="size-8 shrink-0"
+      src="https://res.cloudinary.com/ql2qkgn5/image/upload/v1796484395/custombuilds/site/custombuilds-svg.svg"
+      width="32"
+      height="32"
+      alt=""
+    />
+    <span class="font-extrabold tracking-tight text-lg text-ink">CustomBuilds</span>
+  </div>
+  <div class="navigation-row">
+    <cb-segmented-control
+      label="Controller platform"
+      [options]="platformOptions"
+      [selected]="platform.controllerType()"
+      [equalWidth]="true"
+      [compactOnMobile]="true"
+      (optionSelected)="platform.select($event.id)"
+    />
+    <nav data-purpose="nav-links" aria-label="Main navigation">
+      <cb-segmented-control
+        [options]="navigationOptions"
+        [selected]="currentRoute()"
+        [compactOnMobile]="true"
+      />
+    </nav>
+  </div>
+  <cb-header-search />
+  <!-- Right Search & CTA Group -->
+  <div
+    class="flex items-center gap-3 whitespace-nowrap min-[1250px]:justify-self-end"
+    data-purpose="nav-actions"
+  >
+    @if (isAdmin()) {
+      <a
+        routerLink="/admin"
+        class="header-icon-button"
+        aria-label="Administration"
+        title="Administration"
+      >
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 9h18m-12 0v11" />
+        </svg>
+      </a>
+    }
+    @let signedIn = !!accountEmail();
+    <cb-theme-toggle />
+    <cb-header-notifications [signedIn]="signedIn" (loginRequested)="showAccount.set(true)" />
+    <button
+      type="button"
+      class="frosted-glass inline-flex min-h-9 min-w-23 shrink-0 items-center justify-center gap-2 rounded-full border border-glass-edge/70 bg-navigation-surface px-4 text-xs font-semibold shadow-sm transition-colors hover:bg-surface-raised/85 active:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-focus"
+      [class.text-error]="signedIn"
+      [class.text-field-focus]="!signedIn"
+      [attr.aria-haspopup]="signedIn ? null : 'dialog'"
+      (click)="openAccountOrLogout()"
+    >
+      <svg
+        class="size-4 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          [attr.d]="
+            signedIn
+              ? 'M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m5-12 4 4-4 4m4-4H9'
+              : 'M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5m-4-12 4 4-4 4m4-4H4'
+          "
+        />
+      </svg>
+      {{ signedIn ? 'Log out' : 'Log in' }}
+    </button>
+  </div>
+</header>
+
+@defer (when showAccount()) {
+  @if (showAccount()) {
+    <cb-account-dialog (closed)="showAccount.set(false)" />
+  }
+}

@@ -1,0 +1,11 @@
+<div class="inner-header" [class.home-header]="home()"><cb-header /></div>
+@if (catalogError()) {
+  <div class="panel flex items-center justify-between" role="alert">
+    <span>{{ catalogError() }}</span>
+    <button class="action-pill" type="button" (click)="loadDesigns()">Retry</button>
+  </div>
+}
+<router-outlet />
+@if (hasFooter()) {
+  <cb-footer />
+}

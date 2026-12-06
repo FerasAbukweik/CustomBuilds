@@ -1,0 +1,43 @@
+@reference '../../../styles.css';
+
+.catalog-cover > img {
+  @apply h-[clamp(146px,17vw,240px)] w-full object-cover;
+}
+.products > .empty-state {
+  @apply col-span-full w-full;
+}
+.product-card .product-media {
+  @apply aspect-[1.9] rounded-t-[inherit];
+}
+.product-media img {
+  @apply m-0 size-full rounded-none bg-transparent p-4 transition-transform duration-300;
+}
+.product-details:hover img {
+  @apply scale-105;
+}
+.product-media img.photo {
+  @apply object-cover p-0 mix-blend-normal;
+}
+.product-caption .category-label {
+  @apply col-span-full text-[.65rem];
+}
+.product-caption h2 {
+  @apply m-0 text-[clamp(1.05rem,1.6vw,1.45rem)];
+}
+.product-actions .action-pill {
+  @apply px-2 text-sm;
+}
+.shop-banner h2 {
+  @apply m-0;
+}
+@media (max-width: 640px) {
+  .products {
+    @apply grid-cols-1 gap-4;
+  }
+  .catalog-cover {
+    @apply grid-cols-[1.1fr_.9fr];
+  }
+  .catalog-title h1 {
+    @apply text-[clamp(1.65rem,6.5vw,2.5rem)];
+  }
+}

@@ -1,0 +1,95 @@
+@let editing = product();
+@let form = fields();
+<cb-drawer
+  [title]="editing === 'new' ? 'Add accessory' : 'Edit accessory'"
+  [subtitle]="editing === 'new' ? 'Publish a new product to the storefront.' : editing.name"
+  (closed)="closed.emit()"
+>
+  <form class="grid gap-5 p-5 sm:p-7" [formGroup]="form" (ngSubmit)="submitted.emit()">
+    <div class="panel grid gap-4">
+      <label class="grid gap-1.5 text-sm font-semibold">
+        Controller
+        <select formControlName="platform" class="min-h-11 rounded-xl border border-divider px-3">
+          <option value="">Choose a controller</option>
+          @for (type of controllerTypes; track type) {
+            <option [ngValue]="type">{{ controllerLabels[type] }}</option>
+          }
+        </select>
+      </label>
+      <label class="grid gap-1.5 text-sm font-semibold">
+        Product name
+        <input
+          formControlName="name"
+          required
+          maxlength="100"
+          placeholder="e.g. Graphite Travel Case"
+          class="min-h-11 w-full rounded-xl border border-divider bg-surface-raised/75 px-3 text-base font-normal aria-invalid:border-error"
+          [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"
+        />
+      </label>
+      <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,.55fr)]">
+        <label class="grid gap-1.5 text-sm font-semibold">
+          Category
+          <input
+            formControlName="category"
+            required
+            maxlength="50"
+            placeholder="e.g. Cases"
+            class="min-h-11 w-full rounded-xl border border-divider bg-surface-raised/75 px-3 text-base font-normal aria-invalid:border-error"
+            [attr.aria-invalid]="form.controls.category.touched && form.controls.category.invalid"
+          />
+        </label>
+        <label class="grid gap-1.5 text-sm font-semibold">
+          Price (JOD)
+          <input
+            formControlName="price"
+            required
+            type="number"
+            min="0"
+            step="0.01"
+            class="min-h-11 w-full rounded-xl border border-divider bg-surface-raised/75 px-3 text-base font-normal aria-invalid:border-error"
+            [attr.aria-invalid]="form.controls.price.touched && form.controls.price.invalid"
+          />
+        </label>
+      </div>
+      <cb-catalog-image-upload
+        label="Product image"
+        [image]="form.controls.image.value"
+        [disabled]="saving()"
+        [(file)]="imageFile"
+      />
+      <label class="grid gap-1.5 text-sm font-semibold">
+        Description <span class="text-xs font-normal text-muted">Optional</span>
+        <textarea
+          formControlName="description"
+          maxlength="500"
+          rows="3"
+          class="w-full resize-y rounded-xl border border-divider bg-surface-raised/75 px-3 py-2 text-base font-normal"
+        ></textarea>
+      </label>
+    </div>
+    @if (form.touched && form.invalid) {
+      <ul class="grid gap-1 text-sm text-error" aria-live="polite">
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <li>Enter a product name.</li>
+        }
+        @if (form.controls.category.touched && form.controls.category.invalid) {
+          <li>Enter a category.</li>
+        }
+        @if (form.controls.price.touched && form.controls.price.invalid) {
+          <li>Enter a non-negative price with up to two decimal places.</li>
+        }
+      </ul>
+    }
+    @if (error()) {
+      <p class="text-sm text-error" role="alert">{{ error() }}</p>
+    }
+    <button
+      type="submit"
+      [disabled]="saving()"
+      class="action-pill action-pill-primary w-full sm:w-auto sm:justify-self-end"
+    >
+      {{ editing === 'new' ? 'Publish accessory' : 'Save changes' }}
+    </button>
+  </form>
+</cb-drawer>

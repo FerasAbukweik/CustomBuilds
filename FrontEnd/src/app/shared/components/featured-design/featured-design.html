@@ -1,0 +1,15 @@
+@if (design(); as pick) {
+  <a
+    class="group inline-flex items-center gap-2 rounded-full border border-glass-edge bg-navigation-surface px-3 py-1 text-start shadow-sm frosted-glass hover:border-accent focus-visible:outline-field-focus"
+    routerLink="/customize/designs"
+    [fragment]="pick.id"
+  >
+    <cb-controller-preview class="w-11" [controllerType]="pick.preview.platform" [designOptions]="pick.preview.options" />
+    <span class="grid gap-0.5 leading-tight">
+      <strong class="text-xs text-ink">{{ pick.name }}</strong>
+      <span class="text-[.68rem] font-semibold text-muted group-hover:text-accent-text"
+        >Explore designs →</span
+      >
+    </span>
+  </a>
+}

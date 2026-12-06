@@ -1,0 +1,86 @@
+<main class="page flex max-w-[100rem] flex-col pb-5">
+  @if (cartError()) {
+    <p role="alert" class="text-error">{{ cartError() }}</p>
+    @if (store.hasMore()) {
+      <button type="button" class="action-pill" (click)="loadMore()">Retry</button>
+    }
+  }
+  @if (store.loading() && !itemCount()) {
+    <cb-loading-indicator label="Loading your cart…" />
+  } @else if (itemCount()) {
+    <h1>Cart</h1>
+  }
+  <div
+    [class]="
+      itemCount()
+        ? 'cart-layout grid min-w-0 flex-1 items-start gap-x-7 gap-y-5'
+        : 'flex flex-1 flex-col'
+    "
+  >
+    @if (itemCount()) {
+      <section class="panel cart-panel" aria-label="Cart items">
+        <h2 class="flex items-center justify-between gap-2">
+          Your Hardware
+          <span class="text-sm font-medium text-muted"
+            >{{ itemCount() }} {{ itemCount() === 1 ? 'item' : 'items' }}</span
+          >
+        </h2>
+        @for (l of store.items(); track l.key) {
+          <cb-cart-line
+            [line]="l"
+            [unavailable]="!l.enabled"
+            (editBuild)="openBuild(l)"
+            (quantityChanged)="quantity(l.key, $event)"
+          />
+        } @empty {
+          <p class="text-sm text-muted">No matching items in your cart.</p>
+        }
+        @if (store.loadingMore()) {
+          <cb-loading-indicator label="Loading more items…" [compact]="true" />
+        }
+        @if (store.hasMore() && !cartError()) {
+          <div visable [hidden]="store.loading() || store.loadingMore()" (visable)="loadMore()" class="h-px" aria-hidden="true"></div>
+        }
+      </section>
+      <cb-order-summary
+        class="order-summary min-[900px]:sticky min-[900px]:top-5"
+        [subtotal]="store.total()"
+      >
+        @if (hasUnavailableItems()) {
+          <p class="my-3 text-sm text-error">Remove unavailable items to continue.</p>
+          <button type="button" class="action-pill action-pill-primary w-full opacity-60" disabled>
+            Continue to checkout
+          </button>
+        } @else {
+          <a class="action-pill action-pill-primary w-full" routerLink="/checkout">
+            Continue to checkout
+          </a>
+        }
+      </cb-order-summary>
+    } @else if (!store.loading()) {
+      <cb-storefront-empty
+        [heading]="auth.account() ? 'Your cart is empty' : 'Sign in to view your cart'"
+      >
+        @if (auth.account()) {
+          <a class="action-pill action-pill-primary" routerLink="/customize"
+            >Customize a controller</a
+          >
+        } @else {
+          <button
+            type="button"
+            class="action-pill action-pill-primary"
+            (click)="auth.signInDialogOpen.set(true)"
+          >
+            Sign in
+          </button>
+        }
+        <a class="action-pill" routerLink="/accessories">Browse accessories</a>
+      </cb-storefront-empty>
+    }
+    @if (!store.loading()) {
+      <cb-cart-recommendations
+        [class]="itemCount() ? 'cart-suggestions block min-w-0 self-end' : 'mt-auto block'"
+      />
+    }
+  </div>
+</main>

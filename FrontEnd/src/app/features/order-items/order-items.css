@@ -1,0 +1,50 @@
+@reference '../../../styles.css';
+.receipt {
+  @apply grid items-start gap-5 lg:grid-cols-[1.8fr_1fr];
+}
+.receipt-cover {
+  @apply grid sm:grid-cols-2;
+}
+.receipt-copy {
+  @apply grid content-center justify-items-start gap-4 p-[clamp(24px,3vw,44px)];
+}
+.receipt-copy h1 {
+  @apply m-0;
+}
+.receipt-copy p {
+  @apply mb-3 text-sm text-muted;
+}
+.receipt-image {
+  @apply min-h-60 sm:min-h-80;
+}
+.receipt-image img {
+  @apply aspect-square max-h-96 p-6;
+}
+.receipt-item {
+  @apply mb-2 flex w-full items-center gap-3 rounded-2xl border-transparent bg-surface-raised/50 p-2 text-start;
+}
+.receipt-item[aria-pressed='true'] {
+  @apply border-graphite/40 bg-surface-raised;
+}
+.thumbnail {
+  @apply size-14 shrink-0 rounded-xl;
+}
+.item-copy {
+  @apply grid min-w-0 gap-1 text-sm wrap-anywhere;
+}
+.item-copy span {
+  @apply text-xs font-normal text-muted;
+}
+.item-copy b {
+  @apply text-price;
+}
+.receipt-details > p,
+.receipt-details > h2:last-child {
+  @apply flex justify-between gap-3;
+}
+.receipt-details > p {
+  @apply mt-5 text-sm;
+}
+.receipt-details > h2:last-child {
+  @apply mt-4 mb-0 border-t border-graphite/12 pt-4;
+}

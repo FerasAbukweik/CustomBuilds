@@ -1,0 +1,147 @@
+<main class="page">
+  <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="mb-2">Accessories</h1>
+      <p class="text-sm text-muted">Manage the products listed in your storefront.</p>
+    </div>
+    <button
+      type="button"
+      class="action-pill action-pill-primary gap-2 text-sm"
+      aria-haspopup="dialog"
+      [disabled]="saving() || pendingToggle() !== null || loading()"
+      (click)="openEditor()"
+    >
+      <svg
+        class="size-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      Add accessory
+    </button>
+  </header>
+
+  <section class="panel" aria-label="Accessory catalog">
+    <label class="mb-5 block">
+      <span class="sr-only">Search accessories</span>
+      <input
+        type="search"
+        [disabled]="saving() || pendingToggle() !== null"
+        placeholder="Search by name or category"
+        maxlength="100"
+        class="w-full max-w-md bg-surface-raised/75 text-base font-normal"
+        [value]="query()"
+        (input)="query.set($event.target.value)"
+      />
+    </label>
+    @if (loadError()) {
+      <p role="alert" class="text-sm text-error">{{ loadError() }}</p>
+      <button type="button" class="action-pill mb-3 text-sm" (click)="loadMore()">Retry</button>
+    }
+    @if (toggleError()) {
+      <p class="text-sm text-error" role="alert">{{ toggleError() }}</p>
+    }
+    <ul class="grid gap-3 min-[620px]:grid-cols-2 min-[1450px]:grid-cols-3">
+      @for (product of products(); track product.id) {
+        @let enabled = product.enabled;
+        <li class="surface-frame flex min-w-0 flex-col">
+          <div class="media-well relative h-36">
+            <img [src]="product.image" alt="" class="p-3" />
+          </div>
+          <div class="grid flex-1 grid-cols-[minmax(0,1fr)] gap-2 p-4">
+            <span class="category-label"
+              >{{ product.category }} · {{ controllerLabels[product.platform] }}</span
+            >
+            <h2 class="m-0 text-base wrap-anywhere">{{ product.name }}</h2>
+            <strong class="text-sm text-price">{{ product.price | currency }}</strong>
+            <div
+              class="@container mt-2 grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-1.5 self-end sm:gap-2"
+            >
+              @if (enabled) {
+                <a
+                  [routerLink]="['/accessories', product.id]"
+                  class="action-pill min-w-0 px-2 text-xs whitespace-nowrap @max-[15rem]:px-0.5 @max-[15rem]:text-[11px]"
+                  [attr.aria-label]="'View ' + product.name + ' in the storefront'"
+                  >View in store</a
+                >
+              } @else {
+                <span
+                  class="action-pill min-w-0 cursor-not-allowed px-2 text-xs whitespace-nowrap opacity-60 @max-[15rem]:px-0.5 @max-[15rem]:text-[11px]"
+                  aria-disabled="true"
+                  >View in store</span
+                >
+              }
+              <button
+                type="button"
+                class="action-pill min-w-0 px-2 text-xs whitespace-nowrap @max-[15rem]:px-0.5"
+                [attr.aria-label]="'Edit ' + product.name"
+                aria-haspopup="dialog"
+                [disabled]="saving() || pendingToggle() !== null || loading()"
+                (click)="openEditor(product)"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                role="switch"
+                [attr.aria-checked]="enabled"
+                [attr.aria-label]="product.name + ' availability'"
+                class="group inline-flex min-h-11 shrink-0 items-center gap-2 border-transparent bg-transparent px-1 py-2 text-xs text-muted"
+                [disabled]="saving() || pendingToggle() !== null || loading()"
+                (click)="toggle(product)"
+              >
+                <span class="@max-[17rem]:sr-only" aria-hidden="true">{{
+                  enabled ? 'Enabled' : 'Disabled'
+                }}</span>
+                <span
+                  aria-hidden="true"
+                  class="relative inline-flex h-6 w-10 shrink-0 items-center rounded-full border border-divider bg-surface-raised transition-colors group-aria-checked:border-price group-aria-checked:bg-price"
+                >
+                  <span
+                    class="ms-0.5 size-4 rounded-full bg-graphite transition-transform group-aria-checked:translate-x-4 group-aria-checked:bg-on-graphite"
+                  ></span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </li>
+      } @empty {
+        @if (loading() || (!loaded() && !loadError())) {
+          <li class="col-span-full py-6 text-center text-sm text-muted" role="status">
+            Loading accessories…
+          </li>
+        } @else if (!loadError()) {
+          <li class="col-span-full py-6 text-center text-sm text-muted">
+            No matching accessories.
+          </li>
+        }
+      }
+    </ul>
+    @if (
+      (!loaded() || remaining() > 0) &&
+      !loadError() &&
+      !applyingSearch() &&
+      !saving() &&
+      pendingToggle() === null
+    ) {
+      <div visable [hidden]="loading()" (visable)="loadMore()" class="h-px" aria-hidden="true"></div>
+    }
+  </section>
+</main>
+
+@if (editor(); as editing) {
+  <cb-accessory-editor
+    [product]="editing"
+    [fields]="form"
+    [error]="saveError()"
+    [saving]="saving()"
+    [(imageFile)]="imageFile"
+    (closed)="editor.set(null)"
+    (submitted)="save()"
+  />
+}

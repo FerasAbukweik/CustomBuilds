@@ -1,0 +1,89 @@
+@let l = line();
+@let details = lineDetails(l);
+@let detailedBuild = details.includes(' · ');
+<article
+  class="line gap-x-4 gap-y-2 border-b border-graphite/10 py-4 grid grid-cols-[auto_minmax(0,1fr)] items-stretch"
+>
+  <span
+    class="min-w-16 overflow-hidden rounded-xl bg-product-backdrop relative aspect-square self-stretch"
+  >
+    @if (l.platform && l.layers) {
+      <cb-controller-preview class="absolute inset-0 m-auto w-full" [controllerType]="l.platform" [layers]="l.layers" />
+    } @else {
+      <img class="absolute inset-0 size-full rounded-lg object-contain" [src]="l.image" alt="" />
+    }
+  </span>
+  <div class="min-w-0">
+    <header class="flex items-center justify-between gap-2">
+      <h3 class="min-w-0 wrap-anywhere">
+        @if (!l.id && l.platform && l.selection?.length) {
+          <button
+            type="button"
+            class="border-0 bg-transparent p-0 text-start font-inherit underline-offset-4 hover:underline focus-visible:underline"
+            (click)="editBuild.emit()"
+          >
+            {{ l.name }}
+          </button>
+        } @else {
+          {{ l.name }}
+        }
+      </h3>
+      <button
+        type="button"
+        class="grid size-9 shrink-0 place-items-center border-0 bg-transparent p-0 text-accent-text hover:text-accent-strong focus-visible:outline-2 focus-visible:outline-accent"
+        [attr.aria-label]="'Remove ' + l.name + ' from cart'"
+        [disabled]="l.key.startsWith('pending-')"
+        (click)="quantityChanged.emit(0)"
+      >
+        <svg
+          class="size-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16m-13 0 1 13h8l1-13M9 7V4h6v3m-5 4v5m4-5v5" />
+        </svg>
+      </button>
+    </header>
+    @if (details && !detailedBuild) {
+      <p class="my-1.5 text-sm text-muted wrap-anywhere">{{ details }}</p>
+    }
+    @if (unavailable()) {
+      <span class="mb-1 block text-sm font-semibold text-error">Currently unavailable</span>
+    }
+    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+      <span class="inline-flex items-center gap-1">
+        <button
+          type="button"
+          class="size-9 p-0"
+          aria-label="Decrease quantity"
+          [disabled]="l.key.startsWith('pending-')"
+          (click)="quantityChanged.emit(l.qty - 1)"
+        >
+          −
+        </button>
+        {{ l.qty }}
+        <button
+          type="button"
+          class="size-9 p-0"
+          aria-label="Increase quantity"
+          [disabled]="l.key.startsWith('pending-')"
+          (click)="quantityChanged.emit(l.qty + 1)"
+        >
+          +
+        </button>
+      </span>
+      <b
+        class="ms-auto shrink-0 text-[22px] leading-tight font-bold text-price sm:text-2xl tabular-nums"
+        >{{ l.qty * l.price | currency }}</b
+      >
+    </div>
+  </div>
+  @if (detailedBuild) {
+    <p class="col-span-full my-1.5 text-sm wrap-anywhere text-muted">{{ details }}</p>
+  }
+</article>

@@ -1,0 +1,224 @@
+<main class="page">
+  @if (loadError()) {
+    <p class="text-error" role="alert">{{ loadError() }}</p>
+  }
+  <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="mb-2">Controller parts</h1>
+      <p class="text-sm text-muted">
+        Manage base prices, finishes, stock, and visibility for each controller.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <cb-segmented-control
+        label="Controller platform"
+        [options]="platforms"
+        [selected]="platform()"
+        (optionSelected)="platform.set($event.id); selectedId.set(null); query.set('')"
+      />
+      <button type="button" class="action-pill text-sm" [disabled]="!price() || saving()" (click)="addPart()">
+        Add part
+      </button>
+      <button
+        type="button"
+        class="action-pill action-pill-primary text-sm"
+        [disabled]="!part() || saving()"
+        (click)="editOption()"
+      >
+        Add option
+      </button>
+    </div>
+  </header>
+
+  <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
+    <section class="surface-frame xl:sticky xl:top-5" aria-labelledby="part-preview">
+      <header
+        class="flex flex-wrap items-center justify-between gap-3 border-b border-glass-edge bg-surface-raised/40 p-4"
+      >
+        <div>
+          <span class="category-label">Controller preview</span>
+          <h2 id="part-preview" class="m-0 mt-1">{{ data().label }}</h2>
+        </div>
+        <cb-segmented-control
+          label="Preview angle"
+          [options]="views"
+          [selected]="view()"
+          (optionSelected)="view.set($event.id)"
+        />
+      </header>
+      <div
+        class="relative grid min-h-52 place-items-center bg-linear-to-b from-canvas-light to-studio-paper px-4 py-4 sm:min-h-72"
+      >
+        <cb-controller-preview
+          class="w-full max-w-[27rem]"
+          [controllerType]="data().type"
+          [selection]="previewSelection()"
+          [view]="view()"
+          shadow="soft"
+        />
+      </div>
+      <div
+        class="flex flex-wrap justify-between gap-2 border-t border-glass-edge px-4 py-3 text-sm"
+      >
+        <strong>{{ partName() }}</strong>
+        <span class="text-muted">{{ selected()?.name ?? 'Standard preview' }}</span>
+      </div>
+      @if (selected(); as option) {
+        @if (!option.frontImage && !option.rearImage) {
+          <p class="px-4 pb-3 text-xs text-muted">Showing the base controller for this option.</p>
+        }
+      }
+    </section>
+
+    <div class="grid min-w-0 gap-4">
+      @if (price(); as currentPrice) {
+        <cb-controller-base-price [price]="currentPrice" [label]="data().label" />
+      }
+
+      <section class="panel" aria-labelledby="parts-heading">
+        <h2 id="parts-heading">Part categories</h2>
+        <div
+          class="flex gap-1.5 overflow-x-auto overscroll-x-contain pb-1 md:flex-wrap"
+          role="group"
+          aria-label="Part categories"
+        >
+          @for (category of parts(); track category.id) {
+            <button
+              type="button"
+              class="min-h-11 shrink-0 px-3 py-2 text-xs whitespace-nowrap aria-pressed:border-graphite aria-pressed:bg-graphite aria-pressed:text-on-graphite"
+              [attr.aria-pressed]="part()?.id === category.id"
+              (click)="choosePart(category.key)"
+            >
+              {{ category.key.slice(category.key.indexOf(':') + 1) }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="options-heading">
+        <header class="mb-4 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 id="options-heading" class="mb-1">{{ partName() }}</h2>
+            <span class="text-sm text-muted">{{ options().length }} options</span>
+          </div>
+          <span class="rounded-full bg-canvas-light px-3 py-2 text-xs font-semibold tabular-nums"
+            >{{ stock() }} in stock</span
+          >
+        </header>
+        <label class="mb-4 block">
+          <span class="sr-only">Search options</span>
+          <input
+            #search
+            type="search"
+            placeholder="Search options"
+            class="w-full bg-surface-raised/75 text-base font-normal"
+            [value]="query()"
+            (input)="query.set(search.value)"
+          />
+        </label>
+        <ul class="grid gap-2">
+          @for (option of filtered(); track option.id) {
+            <li
+              class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-2xl border border-glass-edge bg-surface-raised/45 p-2 transition-colors"
+              [class.border-selection]="selectedId() === option.id"
+            >
+              <button
+                type="button"
+                class="flex min-h-12 min-w-0 items-center gap-3 rounded-xl border-transparent bg-transparent p-1 text-start"
+                [attr.aria-pressed]="selectedId() === option.id"
+                (click)="selectedId.set(option.id)"
+              >
+                <span
+                  class="size-10 shrink-0 overflow-hidden rounded-lg border border-graphite/10"
+                  [style.background-color]="option.color"
+                >
+                  @if (option.thumbnail) {
+                    <img
+                      [src]="option.thumbnail"
+                      alt=""
+                      class="size-full object-contain"
+                      loading="lazy"
+                    />
+                  }
+                </span>
+                <span class="min-w-0">
+                  <strong class="block text-sm wrap-anywhere">{{ option.name }}</strong>
+                  <span class="block text-xs text-muted">
+                    {{ option.price ? '+' + (option.price | currency) : 'Included' }} ·
+                    <span [class.text-accent-text]="option.stock < 20">{{
+                      option.stock ? option.stock + ' in stock' : 'Out of stock'
+                    }}</span>
+                  </span>
+                  <span class="block text-xs text-muted">{{
+                    option.visible ? 'Visible' : 'Hidden'
+                  }}</span>
+                </span>
+              </button>
+              <button
+                type="button"
+                class="action-pill px-3 text-xs"
+                [attr.aria-label]="'Edit ' + option.name"
+                [disabled]="saving()"
+                (click)="selectedId.set(option.id); editOption(option)"
+              >
+                Edit
+              </button>
+            </li>
+          } @empty {
+            @if (optionPage() && !optionPage()?.loading && !loadError()) {
+              <li class="py-6 text-center text-sm text-muted">No options match your search.</li>
+            }
+          }
+        </ul>
+        @if (optionPage()?.loading) {
+          <cb-loading-indicator label="Loading options…" [compact]="true" />
+        }
+        @if (canLoad() && !loadError()) {
+          <div visable [hidden]="optionPage()?.loading" (visable)="loadMore()" class="h-px" aria-hidden="true"></div>
+        }
+      </section>
+    </div>
+  </div>
+</main>
+
+@if (editor(); as current) {
+  <cb-part-option-editor
+    [adding]="current === 'new'"
+    [subtitle]="data().label + ' · ' + partName()"
+    [fields]="form"
+    [saving]="saving()"
+    [error]="saveError()"
+    [(imageFile)]="imageFile"
+    (submitted)="save()"
+    (closed)="editor.set(null)"
+  />
+}
+
+@if (addingPart()) {
+  <cb-drawer title="Add part" [subtitle]="data().label" (closed)="addingPart.set(false)">
+    <form class="grid gap-4 p-5 sm:p-7" [formGroup]="partForm" (ngSubmit)="savePart()">
+      <p class="text-sm text-muted">New parts are added to the admin catalog. You can add options after saving.</p>
+      <label class="grid gap-1.5 text-sm font-semibold">
+        Part name
+        <input formControlName="name" maxlength="150" required />
+      </label>
+      <label class="grid gap-1.5 text-sm font-semibold">
+        Controller side
+        <select formControlName="side">
+          <option value="Front">Front</option>
+          <option value="Rear">Rear</option>
+        </select>
+      </label>
+      <label class="grid gap-1.5 text-sm font-semibold">
+        Display order
+        <input type="number" min="0" step="1" formControlName="displayOrder" required />
+      </label>
+      @if (partError()) {
+        <p class="text-error" role="alert">{{ partError() }}</p>
+      }
+      <button type="submit" class="action-pill action-pill-primary justify-self-start" [disabled]="partForm.invalid || saving()">
+        {{ saving() ? 'Adding…' : 'Add part' }}
+      </button>
+    </form>
+  </cb-drawer>
+}

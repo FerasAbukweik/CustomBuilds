@@ -1,0 +1,78 @@
+@reference '../../../styles.css';
+
+cb-main-layout {
+  display: block;
+}
+
+.inner-header {
+  @apply relative z-30 px-[3vw] py-[18px] max-[849px]:px-[18px] max-[849px]:py-3;
+}
+.inner-header.home-header {
+  @apply px-(--gutter) pt-[clamp(16px,2.7vh,36px)] pb-0 max-[849px]:pt-3;
+}
+
+body:has(> app-root > cb-main-layout > .inner-header:not(.home-header)) {
+  @apply min-h-svh;
+  background:
+    radial-gradient(ellipse at 88% 10%, var(--color-studio-cool), transparent 53%),
+    linear-gradient(
+      125deg,
+      var(--color-canvas-light) 12%,
+      var(--color-studio-paper) 60%,
+      var(--color-canvas-edge)
+    );
+  background-attachment: fixed;
+}
+
+@media (min-width: 850px) and (min-height: 580px) {
+  cb-main-layout:has(> cb-customize) {
+    @apply flex h-dvh flex-col;
+  }
+
+  body:has(> app-root > cb-main-layout > cb-customize) {
+    @apply overflow-hidden;
+  }
+}
+
+@media (max-width: 1499px) {
+  cb-main-layout:has(> :is(cb-home, cb-customize)) > .inner-header cb-header-search {
+    display: none;
+  }
+}
+
+cb-main-layout:has(> cb-footer) {
+  @apply flex min-h-svh flex-col;
+}
+
+@media (min-width: 850px) {
+  cb-main-layout:has(> cb-home) {
+    @apply flex min-h-svh flex-col;
+  }
+}
+
+cb-home .skel {
+  background:
+    linear-gradient(
+        100deg,
+        transparent 25%,
+        var(--color-skeleton-shine) 48%,
+        transparent 70%
+      ) -250px
+      0/250px 100% no-repeat,
+    var(--color-skeleton);
+  animation: home-skeleton-sweep 1.5s linear infinite;
+}
+cb-home .skel::after {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  background:
+    linear-gradient(var(--color-skeleton-shine) 0 0) left 75%/76% 7% no-repeat,
+    linear-gradient(var(--color-skeleton-shine) 0 0) left 91%/51% 7% no-repeat;
+  border-radius: 7px;
+}
+@keyframes home-skeleton-sweep {
+  to {
+    background-position: calc(100% + 250px) 0;
+  }
+}

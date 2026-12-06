@@ -1,0 +1,53 @@
+@let customer = profile();
+<section class="surface-frame" aria-labelledby="customer-profile">
+  <header
+    class="flex items-center gap-3 border-b border-glass-edge bg-surface-raised/45 p-5 sm:p-6"
+  >
+    <span
+      class="grid size-12 shrink-0 place-items-center rounded-full bg-graphite text-sm font-bold text-on-graphite"
+      aria-hidden="true"
+      >{{ customer.initials }}</span
+    >
+    <div class="min-w-0">
+      <h2 id="customer-profile" class="m-0">{{ customer.name }}</h2>
+      <p class="mt-1 text-xs break-words text-muted">
+        @{{ customer.name }} · {{ customer.id }}
+      </p>
+    </div>
+  </header>
+  <div class="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
+    <div>
+      <h3 class="mb-2 text-sm">Contact</h3>
+      <p class="text-sm break-all text-muted">{{ customer.email }}</p>
+      @if (customer.phone) {
+        <p class="mt-1 text-sm text-muted">{{ customer.phone }}</p>
+      }
+      <button type="button" class="action-pill mt-2 text-xs" (click)="copyEmail(customer.email)">
+        Copy email
+      </button>
+      <p class="mt-1 text-xs text-muted empty:hidden" role="status">{{ copied() }}</p>
+    </div>
+    <div>
+      <h3 class="mb-2 text-sm">Shipping address</h3>
+      <address class="text-sm text-muted not-italic">
+        {{ customer.address || 'No address on file' }}
+      </address>
+    </div>
+  </div>
+  <dl
+    class="grid grid-cols-3 divide-x divide-graphite/10 border-t border-glass-edge bg-surface-raised/45 p-3 text-center sm:p-4"
+  >
+    <div class="px-1">
+      <dt class="text-xs text-muted">Orders</dt>
+      <dd class="mt-1 font-bold">{{ customer.orderIds.length }}</dd>
+    </div>
+    <div class="px-1">
+      <dt class="text-xs text-muted">Total spent</dt>
+      <dd class="mt-1 font-bold text-price">{{ customer.total | currency }}</dd>
+    </div>
+    <div class="px-1">
+      <dt class="text-xs text-muted">Customer since</dt>
+      <dd class="mt-1 font-bold">{{ customer.joined | date: 'MMM y' }}</dd>
+    </div>
+  </dl>
+</section>

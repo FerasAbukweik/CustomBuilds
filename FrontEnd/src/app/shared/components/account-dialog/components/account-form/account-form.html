@@ -1,0 +1,147 @@
+<div class="mb-3 flex shrink-0 items-start justify-between gap-4 lg:mb-4">
+  <div>
+    <h2 class="text-xl font-bold tracking-tight">
+      {{ register() ? 'Create your account' : checkout() ? 'Log in to checkout' : 'Log in' }}
+    </h2>
+    <p class="mt-1 text-sm text-muted">Use your CustomBuilds account.</p>
+  </div>
+  <button
+    type="button"
+    class="grid size-11 shrink-0 place-items-center rounded-full border border-graphite/15 bg-surface-raised/70 hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-accent md:size-9"
+    [attr.aria-label]="'Close ' + dialogLabel().toLowerCase()"
+    (click)="dismissed.emit()"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      class="size-4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="m6 6 12 12M18 6 6 18" />
+    </svg>
+  </button>
+</div>
+
+<cb-segmented-control
+  class="mb-3 shrink-0 lg:mb-4"
+  label="Account options"
+  [options]="modes"
+  [selected]="mode()"
+  [equalWidth]="true"
+  [disabled]="pending()"
+  (optionSelected)="setMode($event.id)"
+/>
+
+<form class="flex min-h-0 flex-1 flex-col gap-3" [formGroup]="form()" (ngSubmit)="submit()">
+  <div
+    class="grid content-start gap-3 md:-mx-1 md:flex md:min-h-0 md:flex-1 md:flex-col md:overflow-y-auto md:overscroll-contain md:px-1 md:py-1"
+  >
+    @if (register()) {
+      <cb-account-field
+        label="Username"
+        name="username"
+        [control]="signupForm.controls.username"
+        [invalid]="isInvalid('username')"
+        [pending]="pending()"
+        placeholder="Enter a username"
+        autocomplete="username"
+      />
+      <cb-account-field
+        label="Email"
+        name="email"
+        [control]="signupForm.controls.email"
+        [invalid]="isInvalid('email')"
+        [pending]="pending()"
+        type="email"
+        placeholder="you@example.com"
+        autocomplete="email"
+      />
+      <cb-account-field
+        label="Phone number"
+        name="phone"
+        [control]="signupForm.controls.phone"
+        [invalid]="isInvalid('phone')"
+        [pending]="pending()"
+        type="tel"
+        placeholder="07X XXX XXXX"
+        autocomplete="tel"
+      />
+    } @else {
+      <cb-account-field
+        label="Email or phone number"
+        name="identifier"
+        [control]="loginForm.controls.identifier"
+        [invalid]="isInvalid('identifier')"
+        [pending]="pending()"
+        placeholder="Enter your email or phone"
+        autocomplete="username"
+      />
+    }
+    <cb-account-field
+      label="Password"
+      name="password"
+      [control]="form().controls.password"
+      [invalid]="isInvalid('password')"
+      [pending]="pending()"
+      type="password"
+      [placeholder]="register() ? 'Create a password' : 'Enter your password'"
+      [autocomplete]="register() ? 'new-password' : 'current-password'"
+    />
+    @if (register()) {
+      <small class="text-muted">Use at least 8 characters.</small>
+    } @else if (checkout(); as cart) {
+      <section
+        class="frosted-glass rounded-xl border border-glass-edge/80 bg-navigation-surface px-4 py-3 text-sm"
+        aria-labelledby="checkout-cart-summary"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <h3 id="checkout-cart-summary" class="font-semibold">Your cart</h3>
+          <span class="text-muted"
+            >{{ cart.itemCount }} {{ cart.itemCount === 1 ? 'item' : 'items' }}</span
+          >
+        </div>
+        <dl class="mt-2 border-t border-graphite/10 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <dt class="text-muted">Subtotal</dt>
+            <dd class="font-bold text-price tabular-nums">{{ cart.subtotal | currency }}</dd>
+          </div>
+        </dl>
+      </section>
+    }
+    @let validationIssues = issues();
+    @if (validationIssues.length) {
+      <ul
+        #errorMessages
+        id="checkout-auth-errors"
+        role="alert"
+        class="mt-auto grid gap-1 text-sm text-error"
+      >
+        @for (issue of validationIssues; track issue) {
+          <li>{{ issue }}</li>
+        }
+      </ul>
+    }
+  </div>
+  <div class="mt-auto grid shrink-0 pt-1">
+    <button
+      type="submit"
+      class="action-pill action-pill-primary min-h-11 w-full disabled:opacity-60"
+      [disabled]="pending()"
+    >
+      {{
+        pending()
+          ? 'Please wait…'
+          : register()
+            ? checkout()
+              ? 'Create account and continue'
+              : 'Create account'
+            : checkout()
+              ? 'Log in and continue'
+              : 'Log in'
+      }}
+    </button>
+  </div>
+</form>

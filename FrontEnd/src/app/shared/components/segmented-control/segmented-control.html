@@ -1,0 +1,67 @@
+<div
+  #track
+  class="segmented-track isolate relative gap-1.5 rounded-full border border-glass-edge/50 bg-navigation-surface frosted-glass p-1 shadow-sm"
+  [class.equal-width]="equalWidth()"
+  [class.compact]="compactOnMobile()"
+  [attr.role]="label() ? 'group' : null"
+  [attr.aria-label]="label()"
+  (pointerleave)="clearHover()"
+>
+  <span
+    #hover
+    class="segment-indicator hover-indicator bg-surface-raised/60"
+    aria-hidden="true"
+  ></span>
+  <span #indicator class="segment-indicator active-indicator bg-graphite" aria-hidden="true"></span>
+
+  @for (option of options(); track option.id) {
+    @let active = selected() === option.id;
+    <ng-template #content>
+      @if (option.icon; as icon) {
+        <svg
+          class="segment-icon size-4 shrink-0"
+          viewBox="0 0 24 24"
+          [attr.fill]="icon.filled ? 'currentColor' : 'none'"
+          [attr.stroke]="icon.filled ? 'none' : 'currentColor'"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path [attr.d]="icon.path" />
+        </svg>
+      }
+      <span [class.icon-label]="option.icon">{{ option.label }}</span>
+    </ng-template>
+    @if (option.route) {
+      <a
+        #optionControl
+        class="segment"
+        [routerLink]="disabled() ? null : option.route"
+        [class.current]="active"
+        [class.has-icon]="option.icon"
+        [attr.aria-current]="active ? 'page' : null"
+        [attr.aria-disabled]="disabled() || null"
+        (pointerenter)="hoverOption($event, optionControl, option)"
+        (click)="choose(option, $event)"
+      >
+        <ng-container [ngTemplateOutlet]="content" />
+      </a>
+    } @else {
+      <button
+        #optionControl
+        class="segment"
+        type="button"
+        [class.current]="active"
+        [class.has-icon]="option.icon"
+        [attr.aria-pressed]="active"
+        [disabled]="disabled()"
+        (pointerenter)="hoverOption($event, optionControl, option)"
+        (click)="choose(option, $event)"
+      >
+        <ng-container [ngTemplateOutlet]="content" />
+      </button>
+    }
+  }
+</div>

@@ -1,0 +1,107 @@
+<main class="page">
+  <header class="mb-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-2 sm:mb-7">
+    <div>
+      <p class="category-label mb-2">{{ platform.data().label }} collection</p>
+      <h1 class="mb-2">Controller designs</h1>
+      <p class="max-w-prose text-sm text-muted sm:text-base">
+        Pick a finish you love. Keep it as it is or change any part in the studio.
+      </p>
+    </div>
+    <a
+      class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-ink hover:underline"
+      routerLink="/customize"
+    >
+      Open customizer <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  @if (error()) {
+    <div
+      class="panel mb-4 flex flex-wrap items-center justify-between gap-3 px-4 py-2"
+      role="alert"
+    >
+      <span class="text-sm text-error">{{ error() }}</span>
+      <button
+        class="action-pill min-h-9 px-3 py-1 text-sm"
+        type="button"
+        (click)="loadMore()"
+      >
+        Retry
+      </button>
+    </div>
+  }
+
+  <section
+    class="grid gap-4 md:grid-cols-2 lg:gap-5"
+    [attr.aria-label]="platform.data().label + ' controller designs'"
+  >
+    @for (design of designs(); track design.id; let featured = $first) {
+      <article
+        class="surface-frame group grid grid-rows-[auto_1fr]"
+        [class.featured]="featured"
+        [id]="design.id"
+      >
+        <div
+          class="design-photo relative isolate grid min-w-0 place-items-center overflow-hidden bg-linear-to-br from-canvas-light via-studio-paper to-studio-cool"
+        >
+          <cb-controller-preview class="my-3 w-[85%] max-w-sm" [controllerType]="design.preview.platform" [designOptions]="design.preview.options" />
+        </div>
+        <div class="design-details flex flex-col justify-center p-5 sm:p-6">
+          @if (featured) {
+            <p class="mb-2 flex items-center gap-2 text-xs font-semibold text-accent-text">
+              <span class="h-0.5 w-5 rounded-full bg-accent" aria-hidden="true"></span> Featured
+              design
+            </p>
+          }
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <h2>{{ design.name }}</h2>
+            @if (design.price !== null) {
+              <strong class="text-price tabular-nums">{{ design.price | currency }}</strong>
+            }
+          </div>
+          <p class="mt-2 max-w-[40ch] text-sm leading-relaxed text-muted">
+            {{ design.description }}
+          </p>
+          @if (design.price !== null) {
+            <div class="mt-5 flex flex-wrap gap-2">
+              <button
+                class="action-pill action-pill-primary gap-2 text-sm"
+                type="button"
+                [attr.aria-label]="'Use ' + design.name + ' design'"
+                (click)="useDesign(design.id)"
+              >
+                {{ design.available ? 'Use design' : 'Open in customizer' }}
+                <span aria-hidden="true">→</span>
+              </button>
+              @if (design.available) {
+                <button
+                  class="action-pill text-sm"
+                  type="button"
+                  [attr.aria-label]="'Add ' + design.name + ' to cart'"
+                  (click)="addDesign(design)"
+                >
+                  Add to cart
+                </button>
+              }
+            </div>
+          }
+          @if (!design.available) {
+            <p class="mt-3 text-sm font-semibold text-muted" role="status">
+              Currently unavailable
+            </p>
+          }
+        </div>
+      </article>
+    } @empty {
+      @if (search() && !loading() && !error()) {
+        <p class="text-sm text-muted">No matching designs.</p>
+      }
+    }
+    @if (loading() && !error()) {
+      <cb-loading-indicator label="Loading designs…" class="col-span-full" />
+    }
+    @if (hasMore() && !error()) {
+      <div visable [hidden]="loading()" (visable)="loadMore()" class="h-px" aria-hidden="true"></div>
+    }
+  </section>
+</main>

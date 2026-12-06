@@ -1,0 +1,200 @@
+<main class="page">
+  @if (error()) {
+    <p class="text-error" role="alert">{{ error() }}</p>
+  }
+  <header class="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="mb-2">Customers</h1>
+      <p class="text-sm text-muted">{{ count() }} accounts · Customer profiles and order history</p>
+    </div>
+    <button
+      type="button"
+      class="action-pill action-pill-primary text-sm"
+      [disabled]="!filtered().length"
+      (click)="exportCustomers()"
+    >
+      Export CSV
+    </button>
+  </header>
+
+  <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,.9fr)_minmax(0,1.6fr)]">
+    <section class="panel xl:block" [class.hidden]="detailOpen()" aria-labelledby="directory-title">
+      <h2 id="directory-title">Customer directory</h2>
+      <label class="mb-3 block">
+        <span class="sr-only">Search customers</span>
+        <input
+          #search
+          type="search"
+          placeholder="Name, email, or order ID"
+          class="w-full bg-surface-raised/75 text-base font-normal"
+          [value]="query()"
+          (input)="query.set(search.value); historyFilter.set('All')"
+        />
+      </label>
+      <div class="mb-4 flex flex-wrap gap-1.5" role="group" aria-label="Account filters">
+        @for (item of filters; track item) {
+          <button
+            type="button"
+            class="min-h-10 px-3 py-1.5 text-xs aria-pressed:bg-graphite aria-pressed:text-on-graphite"
+            [attr.aria-pressed]="filter() === item"
+            (click)="filter.set(item); historyFilter.set('All')"
+          >
+            {{ item }}
+          </button>
+        }
+      </div>
+      <ul class="grid gap-2">
+        @for (customer of filtered(); track customer.id) {
+          <li>
+            <button
+              type="button"
+              class="flex w-full items-center gap-3 rounded-2xl border-glass-edge bg-surface-raised/45 p-3 text-start aria-pressed:border-selection aria-pressed:bg-surface-raised/85"
+              [attr.aria-pressed]="selectedId() === customer.id"
+              (click)="selectCustomer(customer.id)"
+            >
+              <span
+                class="grid size-10 shrink-0 place-items-center rounded-full bg-studio-paper text-xs font-bold"
+                aria-hidden="true"
+                >{{ customer.initials }}</span
+              >
+              <span class="min-w-0 flex-1">
+                <strong class="block text-sm">{{ customer.name }}</strong>
+                <span class="block text-xs font-normal break-all text-muted">{{
+                  customer.email
+                }}</span>
+                <span class="mt-1 block text-xs text-muted"
+                  >{{ customer.orderIds.length }}
+                  {{ customer.orderIds.length === 1 ? 'order' : 'orders' }}</span
+                >
+              </span>
+              <span aria-hidden="true" class="shrink-0 text-muted">›</span>
+            </button>
+          </li>
+        } @empty {
+          @if (!data.loading() && !data.hasMore() && !error()) {
+            <li class="px-2 py-6 text-center text-sm text-muted">No matching customers.</li>
+          }
+        }
+      </ul>
+      @if (data.loading()) {
+        <cb-loading-indicator label="Loading customers…" [compact]="true" />
+      }
+      @if (data.hasMore() && !error()) {
+        <div visable [hidden]="data.loading()" (visable)="loadMore()" class="h-px" aria-hidden="true"></div>
+      }
+    </section>
+
+    @if (selected(); as customer) {
+      <div class="min-w-0 space-y-4 xl:block" [class.hidden]="!detailOpen()">
+        <button
+          type="button"
+          class="action-pill text-sm xl:hidden"
+          (click)="showDirectory()"
+          #backButton
+        >
+          ← All customers
+        </button>
+        <cb-customer-profile [customer]="customer" />
+
+        <section class="panel" aria-labelledby="history-title">
+          <h2 id="history-title">Order history</h2>
+          @if (historyError()) {
+            <p role="alert" class="text-sm text-error">{{ historyError() }}</p>
+          } @else if (loadingHistory()) {
+            <cb-loading-indicator label="Loading order history…" />
+          } @else if (customer.orderIds.length) {
+            <div
+              class="mb-4 flex flex-wrap gap-1.5"
+              role="group"
+              aria-label="Order history filters"
+            >
+              @for (item of historyFilters; track item) {
+                <button
+                  type="button"
+                  class="min-h-10 px-3 py-1.5 text-xs aria-pressed:bg-graphite aria-pressed:text-on-graphite"
+                  [attr.aria-pressed]="historyFilter() === item"
+                  (click)="historyFilter.set(item)"
+                >
+                  {{ item }}
+                </button>
+              }
+            </div>
+            <ul class="grid gap-3">
+              @for (order of history(); track order.id) {
+                <li class="rounded-2xl border border-glass-edge bg-surface-raised/45 p-4">
+                  <header
+                    class="flex flex-wrap items-center justify-between gap-2 border-b border-graphite/10 pb-3"
+                  >
+                    <div>
+                      <strong class="text-sm">{{ order.id }}</strong><span
+                        class="ms-2 text-xs text-muted"
+                        >{{ order.placedAt | date: 'MMM d, y' }}</span
+                      >
+                    </div>
+                    <span
+                      class="rounded-full bg-canvas-light px-2 py-1 text-xs font-semibold"
+                      [class.text-price]="order.stage === OrderStatus.Delivered"
+                      [class.text-accent-text]="order.stage < OrderStatus.Delivered"
+                      >{{ orderStatusText[order.stage].label }}</span
+                    >
+                  </header>
+                  <ul class="divide-y divide-graphite/10">
+                    @for (item of order.items; track $index) {
+                      <li class="flex items-center gap-3 py-2">
+                        <span class="media-well size-10 shrink-0 rounded-lg"
+                          >@if (item.controllerType; as platform) {
+            <cb-controller-preview class="w-full" [controllerType]="platform" [layers]="item.layers ?? []" />
+          } @else {
+            <img [src]="item.image" alt="" class="p-1"
+                        />
+          }</span>
+                        <span class="min-w-0 flex-1 text-sm"
+                          >{{ item.name }}
+                          <span class="whitespace-nowrap text-xs text-muted"
+                            >× {{ item.qty }}</span
+                          ></span
+                        >
+                        <span class="text-sm font-semibold text-price">{{
+                          item.total | currency
+                        }}</span>
+                      </li>
+                    }
+                  </ul>
+                  <footer
+                    class="flex flex-wrap items-center justify-between gap-2 border-t border-graphite/10 pt-3"
+                  >
+                    <strong class="text-sm"
+                      >Total
+                      <span class="ms-1 text-price">{{ order.total | currency }}</span></strong
+                    >
+                    <a
+                      routerLink="/admin/orders"
+                      [queryParams]="{ order: order.id }"
+                      class="action-pill text-sm"
+                      [attr.aria-label]="'View order ' + order.id"
+                      >View order <span class="ms-1" aria-hidden="true">→</span></a
+                    >
+                  </footer>
+                </li>
+              } @empty {
+                <li class="px-2 py-6 text-center text-sm text-muted">
+                  No orders match this status.
+                </li>
+              }
+            </ul>
+            @if (data.hasMoreHistory() && !historyError()) {
+              <div visable [hidden]="loadingHistory()" (visable)="loadMoreHistory()" class="h-px" aria-hidden="true"></div>
+            }
+          } @else {
+            <div class="rounded-2xl border border-glass-edge bg-canvas-light/70 p-6 text-center">
+              <h3>No orders placed yet</h3>
+              <p class="mb-0 text-sm text-muted">
+                Orders will appear here after the customer checks out.
+              </p>
+            </div>
+          }
+        </section>
+      </div>
+    }
+  </div>
+</main>

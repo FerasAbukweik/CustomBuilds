@@ -1,0 +1,3250 @@
+[
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-bb28792e6f52.webp",
+    "rear": "assets/aim-dualsense/layer-0bc693057a11.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-3c08cdb0a2fc.webp",
+    "rear": "assets/aim-dualsense/layer-73eee1f9c6d1.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 3,
+    "front": "assets/aim-dualsense/layer-29ab0ef41e6e.webp",
+    "rear": "assets/aim-dualsense/layer-2fdb1ac38f9d.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 4,
+    "front": "assets/aim-dualsense/layer-01d147837d03.webp",
+    "rear": "assets/aim-dualsense/layer-41a927e48ed7.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 5,
+    "front": "assets/aim-dualsense/layer-5976ea329915.webp",
+    "rear": "assets/aim-dualsense/layer-0d3697dfe9c8.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 6,
+    "front": "assets/aim-dualsense/layer-6c4b684ef875.webp",
+    "rear": "assets/aim-dualsense/layer-25ee50c19a10.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 7,
+    "front": "assets/aim-dualsense/layer-73f67252e306.webp",
+    "rear": "assets/aim-dualsense/layer-8737f50e94ec.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 8,
+    "front": "assets/aim-dualsense/layer-9d78381d664f.webp",
+    "rear": "assets/aim-dualsense/layer-9a79469220c3.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 9,
+    "front": "assets/aim-dualsense/layer-16d7e92f1ff5.webp",
+    "rear": "assets/aim-dualsense/layer-aaa833828255.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 10,
+    "front": "assets/aim-dualsense/layer-8c8518a52c41.webp",
+    "rear": "assets/aim-dualsense/layer-3f1734c9c7d4.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 11,
+    "front": "assets/aim-dualsense/layer-38c599d45f78.webp",
+    "rear": "assets/aim-dualsense/layer-f4932330b8d2.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 12,
+    "front": "assets/aim-dualsense/layer-bc0e08b3a8b6.webp",
+    "rear": "assets/aim-dualsense/layer-1a7b998f54b3.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 13,
+    "front": "assets/aim-dualsense/layer-265a5f7f85a5.webp",
+    "rear": "assets/aim-dualsense/layer-563b7c4dc67b.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 14,
+    "front": "assets/aim-dualsense/layer-ad5aa0b5032e.webp",
+    "rear": "assets/aim-dualsense/layer-b6a31fa0b1ee.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 15,
+    "front": "assets/aim-dualsense/layer-859d90689cc8.webp",
+    "rear": "assets/aim-dualsense/layer-1705dbf897d0.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 16,
+    "front": "assets/aim-dualsense/layer-eaf46ca60ec1.webp",
+    "rear": "assets/aim-dualsense/layer-f68b4f8b6ae0.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 17,
+    "front": "assets/aim-dualsense/layer-66f3d88bf803.webp",
+    "rear": "assets/aim-dualsense/layer-6583c315dd74.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 18,
+    "front": "assets/aim-dualsense/layer-7a87dd1359f5.webp",
+    "rear": "assets/aim-dualsense/layer-188b60e9e462.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 19,
+    "front": "assets/aim-dualsense/layer-6b001278a9cc.webp",
+    "rear": "assets/aim-dualsense/layer-ff22aacfd6c5.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 20,
+    "front": "assets/aim-dualsense/layer-8bf9344f736b.webp",
+    "rear": "assets/aim-dualsense/layer-798406b5819a.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 21,
+    "front": "assets/aim-dualsense/layer-252ee3e47f69.webp",
+    "rear": "assets/aim-dualsense/layer-7a7652dfeaa7.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 22,
+    "front": "assets/aim-dualsense/layer-a4fe0187a5e6.webp",
+    "rear": "assets/aim-dualsense/layer-4eb3a35854f7.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 23,
+    "front": "assets/aim-dualsense/layer-8274fa3fbc57.webp",
+    "rear": "assets/aim-dualsense/layer-e133e3c5cc7a.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 24,
+    "front": "assets/aim-dualsense/layer-3c0ff5d689c3.webp",
+    "rear": "assets/aim-dualsense/layer-b81151f7a8ad.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 25,
+    "front": "assets/aim-dualsense/layer-0f647cebf68b.webp",
+    "rear": "assets/aim-dualsense/layer-7716e3b12dbf.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 26,
+    "front": "assets/aim-dualsense/layer-12f12cbdabbd.webp",
+    "rear": "assets/aim-dualsense/layer-7d306b5107d6.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 27,
+    "front": "assets/aim-dualsense/layer-d837afc3e72e.webp",
+    "rear": "assets/aim-dualsense/layer-c602da8c8fbb.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 28,
+    "front": "assets/aim-dualsense/layer-0d36475bfa19.webp",
+    "rear": "assets/aim-dualsense/layer-68081641fbf3.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 29,
+    "front": "assets/aim-dualsense/layer-375b86beb14a.webp",
+    "rear": "assets/aim-dualsense/layer-c5b67c02d268.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 30,
+    "front": "assets/aim-dualsense/layer-a7f044e390fa.webp",
+    "rear": "assets/aim-dualsense/layer-a66590956d76.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 31,
+    "front": "assets/aim-dualsense/layer-d82ef7545ec6.webp",
+    "rear": "assets/aim-dualsense/layer-95d18898bb96.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 32,
+    "front": "assets/aim-dualsense/layer-2d8731f0c71b.webp",
+    "rear": "assets/aim-dualsense/layer-f7e9a072cd1c.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 33,
+    "front": "assets/aim-dualsense/layer-710ec189e368.webp",
+    "rear": "assets/aim-dualsense/layer-dd0349068131.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 34,
+    "front": "assets/aim-dualsense/layer-5172f9990ffa.webp",
+    "rear": "assets/aim-dualsense/layer-8eb3d26a77fe.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 35,
+    "front": "assets/aim-dualsense/layer-be492c000dd1.webp",
+    "rear": "assets/aim-dualsense/layer-c78636d8d27e.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 36,
+    "front": "assets/aim-dualsense/layer-097ae5860804.webp",
+    "rear": "assets/aim-dualsense/layer-f4aa6b820ed4.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 37,
+    "front": "assets/aim-dualsense/layer-2f6b658f40be.webp",
+    "rear": "assets/aim-dualsense/layer-8b0e246a9937.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 38,
+    "front": "assets/aim-dualsense/layer-2616a42ec35a.webp",
+    "rear": "assets/aim-dualsense/layer-b0585734ed5c.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 39,
+    "front": "assets/aim-dualsense/layer-85a9fb86087d.webp",
+    "rear": "assets/aim-dualsense/layer-377589215bab.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 40,
+    "front": "assets/aim-dualsense/layer-51b41add9b84.webp",
+    "rear": "assets/aim-dualsense/layer-f05c004f728b.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 41,
+    "front": "assets/aim-dualsense/layer-4d96f2fda6cb.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 42,
+    "front": "assets/aim-dualsense/layer-9cf930637887.webp",
+    "rear": "assets/aim-dualsense/layer-4b4801f573fb.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 43,
+    "front": "assets/aim-dualsense/layer-68f12e626028.webp",
+    "rear": "assets/aim-dualsense/layer-d090ace30c5c.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 44,
+    "front": "assets/aim-dualsense/layer-36575753ff89.webp",
+    "rear": "assets/aim-dualsense/layer-7c0ddd4571b4.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 45,
+    "front": "assets/aim-dualsense/layer-cd1e1a049852.webp",
+    "rear": "assets/aim-dualsense/layer-845bafa889d7.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 46,
+    "front": "assets/aim-dualsense/layer-5b1d929007ea.webp",
+    "rear": "assets/aim-dualsense/layer-8e133ed4caa2.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 47,
+    "front": "assets/aim-dualsense/layer-c0458f86587c.webp",
+    "rear": "assets/aim-dualsense/layer-ef3409622640.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 48,
+    "front": "assets/aim-dualsense/layer-7503be534eee.webp",
+    "rear": "assets/aim-dualsense/layer-6d3cc01cc522.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 49,
+    "front": "assets/aim-dualsense/layer-c2ab61d37b5c.webp",
+    "rear": "assets/aim-dualsense/layer-d1caaddab215.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 50,
+    "front": "assets/aim-dualsense/layer-0b2c77b48d02.webp",
+    "rear": "assets/aim-dualsense/layer-129408ebc361.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 51,
+    "front": "assets/aim-dualsense/layer-49e299f78ca3.webp",
+    "rear": "assets/aim-dualsense/layer-2cfea76dc77c.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 52,
+    "front": "assets/aim-dualsense/layer-378a609228c1.webp",
+    "rear": "assets/aim-dualsense/layer-541a917e0255.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 53,
+    "front": "assets/aim-dualsense/layer-15735643e7ad.webp",
+    "rear": "assets/aim-dualsense/layer-7fdc73312a19.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 54,
+    "front": "assets/aim-dualsense/layer-edbdc60dd2d5.webp",
+    "rear": "assets/aim-dualsense/layer-33700105172c.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 55,
+    "front": "assets/aim-dualsense/layer-74ef3febb858.webp",
+    "rear": "assets/aim-dualsense/layer-0ab8fbcc6b7c.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 56,
+    "front": "assets/aim-dualsense/layer-84d7f7c78cfb.webp",
+    "rear": "assets/aim-dualsense/layer-2a20e2d0f2c9.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 57,
+    "front": "assets/aim-dualsense/layer-2efa5c24acc5.webp",
+    "rear": "assets/aim-dualsense/layer-408864ad1601.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 58,
+    "front": "assets/aim-dualsense/layer-067c0b8f46be.webp",
+    "rear": "assets/aim-dualsense/layer-5ad939148e0b.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 59,
+    "front": "assets/aim-dualsense/layer-41b0e231ac9d.webp",
+    "rear": "assets/aim-dualsense/layer-0ed93e09068e.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 60,
+    "front": "assets/aim-dualsense/layer-4118b972baa6.webp",
+    "rear": "assets/aim-dualsense/layer-c36aded680e0.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 61,
+    "front": "assets/aim-dualsense/layer-a11e044ffb99.webp",
+    "rear": "assets/aim-dualsense/layer-4a277e719fd8.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 62,
+    "front": "assets/aim-dualsense/layer-f93ae5013d2a.webp",
+    "rear": "assets/aim-dualsense/layer-14c9a74d5052.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 63,
+    "front": "assets/aim-dualsense/layer-5bed82108e31.webp",
+    "rear": "assets/aim-dualsense/layer-16394fc2d254.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 64,
+    "front": "assets/aim-dualsense/layer-1a5c76316c6f.webp",
+    "rear": "assets/aim-dualsense/layer-fba3e9b6a1dd.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 65,
+    "front": "assets/aim-dualsense/layer-58c9bb127a14.webp",
+    "rear": "assets/aim-dualsense/layer-291c33bf2666.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 66,
+    "front": "assets/aim-dualsense/layer-5967a9701e2a.webp",
+    "rear": "assets/aim-dualsense/layer-8cedf6933d83.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 67,
+    "front": "assets/aim-dualsense/layer-70c051c9f4e0.webp",
+    "rear": "assets/aim-dualsense/layer-78454d4840b8.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 68,
+    "front": "assets/aim-dualsense/layer-4784ae8a4ecf.webp",
+    "rear": "assets/aim-dualsense/layer-f0c3085185b3.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 69,
+    "front": "assets/aim-dualsense/layer-bc41a23c25cb.webp",
+    "rear": "assets/aim-dualsense/layer-4be9c389e585.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 70,
+    "front": "assets/aim-dualsense/layer-198412729511.webp",
+    "rear": "assets/aim-dualsense/layer-ad131c67ae3d.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 71,
+    "front": "assets/aim-dualsense/layer-0e56bcdfca88.webp",
+    "rear": "assets/aim-dualsense/layer-eebb184baa5d.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 72,
+    "front": "assets/aim-dualsense/layer-5af7aceb7dac.webp",
+    "rear": "assets/aim-dualsense/layer-90d2b5bae9da.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 73,
+    "front": "assets/aim-dualsense/layer-13876d976d31.webp",
+    "rear": "assets/aim-dualsense/layer-4c49bfb459bc.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 74,
+    "front": "assets/aim-dualsense/layer-f8fbeca1a1d5.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 75,
+    "front": "assets/aim-dualsense/layer-7b6557fdd22e.webp",
+    "rear": "assets/aim-dualsense/layer-260af4b7a4a4.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 76,
+    "front": "assets/aim-dualsense/layer-d27e7e399383.webp",
+    "rear": "assets/aim-dualsense/layer-9aea7d61ca9b.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 77,
+    "front": "assets/aim-dualsense/layer-7fb45fc1b7c3.webp",
+    "rear": "assets/aim-dualsense/layer-088e0aadbf92.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 78,
+    "front": "assets/aim-dualsense/layer-03d567010f43.webp",
+    "rear": "assets/aim-dualsense/layer-15f34ef10015.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 79,
+    "front": "assets/aim-dualsense/layer-1350fc97848e.webp",
+    "rear": "assets/aim-dualsense/layer-f3beb26bb80c.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 80,
+    "front": "assets/aim-dualsense/layer-61069c10ac5f.webp",
+    "rear": "assets/aim-dualsense/layer-676a52f5028d.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 81,
+    "front": "assets/aim-dualsense/layer-cf52bf2f66eb.webp",
+    "rear": "assets/aim-dualsense/layer-8b576ba6888a.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 82,
+    "front": "assets/aim-dualsense/layer-be8aea923e83.webp",
+    "rear": "assets/aim-dualsense/layer-184cd0187053.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 83,
+    "front": "assets/aim-dualsense/layer-950d10868e99.webp",
+    "rear": "assets/aim-dualsense/layer-ea68d2906cda.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 84,
+    "front": "assets/aim-dualsense/layer-20ddeceaeb9b.webp",
+    "rear": "assets/aim-dualsense/layer-22c6763b2e28.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 85,
+    "front": "assets/aim-dualsense/layer-5bd74e69387d.webp",
+    "rear": "assets/aim-dualsense/layer-443928947fac.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 86,
+    "front": "assets/aim-dualsense/layer-fb897dc766e5.webp",
+    "rear": "assets/aim-dualsense/layer-7e62ead3ea60.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 87,
+    "front": "assets/aim-dualsense/layer-c45fe001fc69.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 88,
+    "front": "assets/aim-dualsense/layer-ea8c451af3c2.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 89,
+    "front": "assets/aim-dualsense/layer-47f5bad68c05.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 90,
+    "front": "assets/aim-dualsense/layer-70cf7db1c58f.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 91,
+    "front": "assets/aim-dualsense/layer-0aeb82153351.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 92,
+    "front": "assets/aim-dualsense/layer-8c4dfa9335b6.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 93,
+    "front": "assets/aim-dualsense/layer-d18b435795e9.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 94,
+    "front": "assets/aim-dualsense/layer-0e517f0fa613.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Front shell",
+    "sourceIndex": 95,
+    "front": "assets/aim-dualsense/layer-e4aa702acb42.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Center trim",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Center trim",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-6648941e01dc-ps-button.webp",
+    "rear": "assets/aim-dualsense/layer-8a8b35b7b894.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Center trim",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-0499ac5fe6d6-ps-button.webp",
+    "rear": "assets/aim-dualsense/layer-8f1f14a81cf2.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Center trim",
+    "sourceIndex": 3,
+    "front": "assets/aim-dualsense/layer-1ac7ef3dfa4a-ps-button.webp",
+    "rear": "assets/aim-dualsense/layer-3d97f876adb5.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Center trim",
+    "sourceIndex": 4,
+    "front": "assets/aim-dualsense/layer-ece8bd32126c-ps-button.webp",
+    "rear": "assets/aim-dualsense/layer-fe722c7986a4.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Center trim",
+    "sourceIndex": 5,
+    "front": "assets/aim-dualsense/layer-60f485014946-ps-button.webp",
+    "rear": "assets/aim-dualsense/layer-659521e74d42.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Center trim",
+    "sourceIndex": 6,
+    "front": "assets/aim-dualsense/layer-005a5727799e-ps-button.webp",
+    "rear": "assets/aim-dualsense/layer-e358e9742de7.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Center trim",
+    "sourceIndex": 7,
+    "front": "assets/aim-dualsense/layer-5303be93e4ff-ps-button.webp",
+    "rear": "assets/aim-dualsense/layer-8910eb4ef0ed.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Center trim",
+    "sourceIndex": 8,
+    "front": "assets/aim-dualsense/layer-bbc0a762cf3c-ps-button.webp",
+    "rear": "assets/aim-dualsense/layer-5a4a477160d0.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Center trim",
+    "sourceIndex": 9,
+    "front": "assets/aim-dualsense/layer-64ab49ca9c3b-ps-button.webp",
+    "rear": "assets/aim-dualsense/layer-cbd876ebc8eb.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Center trim",
+    "sourceIndex": 10,
+    "front": "assets/aim-dualsense/layer-3adb625716e9-ps-button.webp",
+    "rear": "assets/aim-dualsense/layer-3e0d2301883d.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-df30ae94e79b.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-99ffbd05f527.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 3,
+    "front": "assets/aim-dualsense/layer-ca3a8894dd6a.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 4,
+    "front": "assets/aim-dualsense/layer-72642154cdfe.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 5,
+    "front": "assets/aim-dualsense/layer-8567e9795e65.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 6,
+    "front": "assets/aim-dualsense/layer-4120986276e7.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 7,
+    "front": "assets/aim-dualsense/layer-8fbd7563c005.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 8,
+    "front": "assets/aim-dualsense/layer-131d816043b5.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 9,
+    "front": "assets/aim-dualsense/layer-01143210ec1b.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 10,
+    "front": "assets/aim-dualsense/layer-83272499f157.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Action buttons",
+    "sourceIndex": 11,
+    "front": "assets/aim-dualsense/layer-ae7cff8419af.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-36f342885cc7.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-cb4c31777ce3.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 3,
+    "front": "assets/aim-dualsense/layer-2121cb759ef9.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 4,
+    "front": "assets/aim-dualsense/layer-68669af53195.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 5,
+    "front": "assets/aim-dualsense/layer-a6e83047ce0f.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 6,
+    "front": "assets/aim-dualsense/layer-22243149d746.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 7,
+    "front": "assets/aim-dualsense/layer-d4077260ebcd.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 8,
+    "front": "assets/aim-dualsense/layer-df4677cd40ca.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 9,
+    "front": "assets/aim-dualsense/layer-aa40e1ff07d6.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 10,
+    "front": "assets/aim-dualsense/layer-e68fb9922648.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "D-pad",
+    "sourceIndex": 11,
+    "front": "assets/aim-dualsense/layer-e32325826553.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Share / Options",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Share / Options",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-bc8b716579c9.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Share / Options",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-5e370372a0d9.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Share / Options",
+    "sourceIndex": 3,
+    "front": "assets/aim-dualsense/layer-2dcdd3bcb949.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Share / Options",
+    "sourceIndex": 4,
+    "front": "assets/aim-dualsense/layer-52d6ca9aa942.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Share / Options",
+    "sourceIndex": 5,
+    "front": "assets/aim-dualsense/layer-886cc8fcce1c.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Share / Options",
+    "sourceIndex": 6,
+    "front": "assets/aim-dualsense/layer-370b1ef91d2e.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Share / Options",
+    "sourceIndex": 7,
+    "front": "assets/aim-dualsense/layer-987213ffdde1.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Share / Options",
+    "sourceIndex": 8,
+    "front": "assets/aim-dualsense/layer-a3a7801804e8.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Share / Options",
+    "sourceIndex": 9,
+    "front": "assets/aim-dualsense/layer-c8a17bea7dea.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Share / Options",
+    "sourceIndex": 10,
+    "front": "assets/aim-dualsense/layer-dbb410404f54.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Digital Buttons",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Digital Buttons",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-09383242366f.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Thumbstick base",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Thumbstick base",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-6d26a2c69c51.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Thumbstick base",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-a2dd997d5c56.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Thumbstick base",
+    "sourceIndex": 3,
+    "front": "assets/aim-dualsense/layer-0cac510a1ff2.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Thumbstick base",
+    "sourceIndex": 4,
+    "front": "assets/aim-dualsense/layer-12aebea1b0bc.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Thumbstick base",
+    "sourceIndex": 5,
+    "front": "assets/aim-dualsense/layer-f552df261462.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Thumbstick base",
+    "sourceIndex": 6,
+    "front": "assets/aim-dualsense/layer-bb09e558777c.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Thumbstick base",
+    "sourceIndex": 7,
+    "front": "assets/aim-dualsense/layer-fc27d5016db7.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Thumbstick base",
+    "sourceIndex": 8,
+    "front": "assets/aim-dualsense/layer-2ad6c898d92a.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-93f796e0c588.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-5bcc692a47a0.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 3,
+    "front": "assets/aim-dualsense/layer-3fa792c9eaa9.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 4,
+    "front": "assets/aim-dualsense/layer-cb646d1a68a3.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 5,
+    "front": "assets/aim-dualsense/layer-47f04a66d668.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 6,
+    "front": "assets/aim-dualsense/layer-9c67dc030a0f.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 7,
+    "front": "assets/aim-dualsense/layer-f67c9ceacf05.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 8,
+    "front": "assets/aim-dualsense/layer-62e2e2066534.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 9,
+    "front": "assets/aim-dualsense/layer-5cdcbb1a7000.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 10,
+    "front": "assets/aim-dualsense/layer-39ee99e22739.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 11,
+    "front": "assets/aim-dualsense/layer-fd305332594c.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 12,
+    "front": "assets/aim-dualsense/layer-a9022ca432aa.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 13,
+    "front": "assets/aim-dualsense/layer-02bc554ba602.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 14,
+    "front": "assets/aim-dualsense/layer-f8d43a1bf292.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 15,
+    "front": "assets/aim-dualsense/layer-5a69172b987c.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 16,
+    "front": "assets/aim-dualsense/layer-c8d59686cf5d.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 17,
+    "front": "assets/aim-dualsense/layer-b60e72e18d66.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 18,
+    "front": "assets/aim-dualsense/layer-86b25e9f9d1b.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 19,
+    "front": "assets/aim-dualsense/layer-9462ca64ff26.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 20,
+    "front": "assets/aim-dualsense/layer-faf23c926661.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 21,
+    "front": "assets/aim-dualsense/layer-d8348e432536.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 22,
+    "front": "assets/aim-dualsense/layer-f4f5fea05ce1.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Left thumbstick",
+    "sourceIndex": 23,
+    "front": "assets/aim-dualsense/layer-865e04ab81f9.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-4fb6a62dd848.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-ed77d0ecf474.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 3,
+    "front": "assets/aim-dualsense/layer-75da3add6b38.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 4,
+    "front": "assets/aim-dualsense/layer-927d992c201b.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 5,
+    "front": "assets/aim-dualsense/layer-031dd36eea7a.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 6,
+    "front": "assets/aim-dualsense/layer-d6ecbd65db7b.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 7,
+    "front": "assets/aim-dualsense/layer-bb6991e98b03.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 8,
+    "front": "assets/aim-dualsense/layer-b824027315b6.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 9,
+    "front": "assets/aim-dualsense/layer-89485fa5ffe6.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 10,
+    "front": "assets/aim-dualsense/layer-e9af2298462b.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 11,
+    "front": "assets/aim-dualsense/layer-1fdb5345d16e.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 12,
+    "front": "assets/aim-dualsense/layer-239d1b230c91.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 13,
+    "front": "assets/aim-dualsense/layer-935a3e6c607b.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 14,
+    "front": "assets/aim-dualsense/layer-31d87a155c03.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 15,
+    "front": "assets/aim-dualsense/layer-dd31926604bd.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 16,
+    "front": "assets/aim-dualsense/layer-3dab8397615d.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 17,
+    "front": "assets/aim-dualsense/layer-3a33937e2378.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 18,
+    "front": "assets/aim-dualsense/layer-f811d8b7f733.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 19,
+    "front": "assets/aim-dualsense/layer-2c28d497a377.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 20,
+    "front": "assets/aim-dualsense/layer-0b819d144b18.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 21,
+    "front": "assets/aim-dualsense/layer-d98d10874f4f.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 22,
+    "front": "assets/aim-dualsense/layer-534c1789a205.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Right thumbstick",
+    "sourceIndex": 23,
+    "front": "assets/aim-dualsense/layer-2c255218c11b.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Rings",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Rings",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-cc1f858e1148.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Rings",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-f957d6d969f1.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Rings",
+    "sourceIndex": 3,
+    "front": "assets/aim-dualsense/layer-104b4b57a701.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Rings",
+    "sourceIndex": 4,
+    "front": "assets/aim-dualsense/layer-1ded90d22712.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Rings",
+    "sourceIndex": 5,
+    "front": "assets/aim-dualsense/layer-f8a5c633fa8d.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Touchpad",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Touchpad",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-811af7eb82cd.webp",
+    "rear": "assets/aim-dualsense/layer-4caf07cd23ab.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Touchpad",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-7ef693da0477.webp",
+    "rear": "assets/aim-dualsense/layer-a9980df05495.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Touchpad",
+    "sourceIndex": 3,
+    "front": "assets/aim-dualsense/layer-65a4f0d4198c.webp",
+    "rear": "assets/aim-dualsense/layer-2266ccea73f0.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Touchpad",
+    "sourceIndex": 4,
+    "front": "assets/aim-dualsense/layer-e495bf4887a9.webp",
+    "rear": "assets/aim-dualsense/layer-876c9684fcab.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Touchpad",
+    "sourceIndex": 5,
+    "front": "assets/aim-dualsense/layer-3ead84549497.webp",
+    "rear": "assets/aim-dualsense/layer-0800558c686c.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Touchpad",
+    "sourceIndex": 6,
+    "front": "assets/aim-dualsense/layer-4bf3fa3eb153.webp",
+    "rear": "assets/aim-dualsense/layer-f2ddc153edd0.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Touchpad",
+    "sourceIndex": 7,
+    "front": "assets/aim-dualsense/layer-16190e40fa16.webp",
+    "rear": "assets/aim-dualsense/layer-c40adb024c32.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Touchpad",
+    "sourceIndex": 8,
+    "front": "assets/aim-dualsense/layer-89886b2eed29.webp",
+    "rear": "assets/aim-dualsense/layer-30171fdc883b.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Touchpad",
+    "sourceIndex": 9,
+    "front": "assets/aim-dualsense/layer-7e512e56a261.webp",
+    "rear": "assets/aim-dualsense/layer-b7421c615210.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Touchpad",
+    "sourceIndex": 10,
+    "front": "assets/aim-dualsense/layer-4bdc57208241.webp",
+    "rear": "assets/aim-dualsense/layer-8f200b12d240.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Rear paddles",
+    "sourceIndex": 0,
+    "front": "assets/aim-dualsense/layer-ff3d623c60a4.webp",
+    "rear": "assets/aim-dualsense/layer-2b2ae677f47f.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Rear paddles",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-0321168c8d90.webp",
+    "rear": "assets/aim-dualsense/layer-60b906c2351e.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Rear paddles",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-8a4792a2533e.webp",
+    "rear": "assets/aim-dualsense/layer-ae1130a2277b.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Rear paddles",
+    "sourceIndex": 3,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Rear grips",
+    "sourceIndex": 0,
+    "front": "assets/aim-dualsense/layer-28d3fcfd89fd.webp",
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Rear grips",
+    "sourceIndex": 1,
+    "front": "assets/aim-dualsense/layer-18eaf1cdbbd9.webp",
+    "rear": "assets/aim-dualsense/layer-126f256fd6d1.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Rear grips",
+    "sourceIndex": 2,
+    "front": "assets/aim-dualsense/layer-093c09785239.webp",
+    "rear": "assets/aim-dualsense/layer-29bc5d16ebfb.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Rear grips",
+    "sourceIndex": 3,
+    "front": "assets/aim-dualsense/layer-af537ef9f076.webp",
+    "rear": "assets/aim-dualsense/layer-0b979e285d82.webp"
+  },
+  {
+    "platform": "playstation",
+    "part": "Smart Bumpers",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "playstation",
+    "part": "Smart Bumpers",
+    "sourceIndex": 1,
+    "front": null,
+    "rear": "assets/aim-dualsense/layer-3069455d9c2e.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 0,
+    "front": "assets/aim-xbox/layer-ca57c52ebdd1-studio-v3.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 1,
+    "front": "assets/aim-xbox/layer-bde1a5e4d301.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 2,
+    "front": "assets/aim-xbox/layer-f12eb6178c26.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 3,
+    "front": "assets/aim-xbox/layer-9f3aae80ac82.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 4,
+    "front": "assets/aim-xbox/layer-096fc17f75de.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 5,
+    "front": "assets/aim-xbox/layer-f270fd5c55ac.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 6,
+    "front": "assets/aim-xbox/layer-e34626f01444.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 7,
+    "front": "assets/aim-xbox/layer-7dae81b8e224.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 8,
+    "front": "assets/aim-xbox/layer-c8da7dd74b56.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 9,
+    "front": "assets/aim-xbox/layer-ab48b4b4ff8b.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 10,
+    "front": "assets/aim-xbox/layer-ef447f7c50fd.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 11,
+    "front": "assets/aim-xbox/layer-b5467554ea66.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 12,
+    "front": "assets/aim-xbox/layer-ddb23da4c629.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 13,
+    "front": "assets/aim-xbox/layer-8dfcb0da7cc8.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 14,
+    "front": "assets/aim-xbox/layer-ef3fa1c65ad0.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 15,
+    "front": "assets/aim-xbox/layer-5f418e9238c9.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 16,
+    "front": "assets/aim-xbox/layer-1cf92c3a28ac.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 17,
+    "front": "assets/aim-xbox/layer-ced9bc38dcc7.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 18,
+    "front": "assets/aim-xbox/layer-b9c9d1dfa23f.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 19,
+    "front": "assets/aim-xbox/layer-66e383c5d3f3.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 20,
+    "front": "assets/aim-xbox/layer-e3fc0ce7ddae.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 21,
+    "front": "assets/aim-xbox/layer-76085e066eea.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 22,
+    "front": "assets/aim-xbox/layer-a336718095e1.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 23,
+    "front": "assets/aim-xbox/layer-d38467e382e1.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 24,
+    "front": "assets/aim-xbox/layer-b96ad736c46c.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 25,
+    "front": "assets/aim-xbox/layer-6e4d369107be.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 26,
+    "front": "assets/aim-xbox/layer-cd853e7d9b5a.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 27,
+    "front": "assets/aim-xbox/layer-4725017f6353.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 28,
+    "front": "assets/aim-xbox/layer-6be82a6dee69.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 29,
+    "front": "assets/aim-xbox/layer-220df8901f21.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 30,
+    "front": "assets/aim-xbox/layer-454014310f1f.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 31,
+    "front": "assets/aim-xbox/layer-7e5883047957.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 32,
+    "front": "assets/aim-xbox/layer-98a980d226e6.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 33,
+    "front": "assets/aim-xbox/layer-f1e6cf13a534.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 34,
+    "front": "assets/aim-xbox/layer-708cb964c75e.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 35,
+    "front": "assets/aim-xbox/layer-f99002e8e4fd.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 36,
+    "front": "assets/aim-xbox/layer-aa1c7fb1a0b8.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 37,
+    "front": "assets/aim-xbox/layer-55f9445ead9c.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 38,
+    "front": "assets/aim-xbox/layer-e254216467c4.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 39,
+    "front": "assets/aim-xbox/layer-16973e22f53b.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 40,
+    "front": "assets/aim-xbox/layer-2405c1426023.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 41,
+    "front": "assets/aim-xbox/layer-e090001577d6.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 42,
+    "front": "assets/aim-xbox/layer-63fd29a8d620.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 43,
+    "front": "assets/aim-xbox/layer-e61390e410be.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 44,
+    "front": "assets/aim-xbox/layer-c877eb731ff3.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 45,
+    "front": "assets/aim-xbox/layer-5121a9e73ef3.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 46,
+    "front": "assets/aim-xbox/layer-b553da534522.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 47,
+    "front": "assets/aim-xbox/layer-a81b4a3b50aa.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 48,
+    "front": "assets/aim-xbox/layer-03609c7e8aaa.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 49,
+    "front": "assets/aim-xbox/layer-f5bbbb439d37.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 50,
+    "front": "assets/aim-xbox/layer-35ba79b0bc62.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 51,
+    "front": "assets/aim-xbox/layer-9e147b7ac1ab.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 52,
+    "front": "assets/aim-xbox/layer-877e1b7ee336.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 53,
+    "front": "assets/aim-xbox/layer-e3f2d2cdbee0.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 54,
+    "front": "assets/aim-xbox/layer-f1ac9d688a20.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 55,
+    "front": "assets/aim-xbox/layer-a181d89c8a79.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 56,
+    "front": "assets/aim-xbox/layer-92216aae7ccb.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 57,
+    "front": "assets/aim-xbox/layer-14989dea3d90.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 58,
+    "front": "assets/aim-xbox/layer-bdd4c61da6d1.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 59,
+    "front": "assets/aim-xbox/layer-ae7314d193c7.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 60,
+    "front": "assets/aim-xbox/layer-cd836a32e0cb.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 61,
+    "front": "assets/aim-xbox/layer-fa5385818b19.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 62,
+    "front": "assets/aim-xbox/layer-e2a833dec61d.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 63,
+    "front": "assets/aim-xbox/layer-5f5ae76b3ac9.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 64,
+    "front": "assets/aim-xbox/layer-4b3c97609a35.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 65,
+    "front": "assets/aim-xbox/layer-b66d0164dfe1.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 66,
+    "front": "assets/aim-xbox/layer-12d5071df071.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 67,
+    "front": "assets/aim-xbox/layer-e1c03a511462.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 68,
+    "front": "assets/aim-xbox/layer-a81b4ee9b286.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 69,
+    "front": "assets/aim-xbox/layer-c6eed263a3c3.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 70,
+    "front": "assets/aim-xbox/layer-58ed76efe466.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 71,
+    "front": "assets/aim-xbox/layer-515a9847feaf.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 72,
+    "front": "assets/aim-xbox/layer-df345eacb642.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 73,
+    "front": "assets/aim-xbox/layer-be4babbe44aa.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 74,
+    "front": "assets/aim-xbox/layer-c53f31c805ea.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 75,
+    "front": "assets/aim-xbox/layer-9a7c6a6edfee.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 76,
+    "front": "assets/aim-xbox/layer-f70513264f00.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 77,
+    "front": "assets/aim-xbox/layer-787a52faa029.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 78,
+    "front": "assets/aim-xbox/layer-60915c09e48b.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 79,
+    "front": "assets/aim-xbox/layer-7c790b3a8a19.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 80,
+    "front": "assets/aim-xbox/layer-4d91cd8f8c06.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 81,
+    "front": "assets/aim-xbox/layer-aa8636d9932f.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 82,
+    "front": "assets/aim-xbox/layer-540243929e62.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 83,
+    "front": "assets/aim-xbox/layer-056496c9f984.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Front shell",
+    "sourceIndex": 84,
+    "front": "assets/aim-xbox/layer-1e3b3d4a0f66.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Action buttons",
+    "sourceIndex": 0,
+    "front": "assets/aim-xbox/layer-989b16e8dae8-studio.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Action buttons",
+    "sourceIndex": 1,
+    "front": "assets/aim-xbox/layer-275ebe20d58a.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Action buttons",
+    "sourceIndex": 2,
+    "front": "assets/aim-xbox/layer-e5374fb00f4c.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Action buttons",
+    "sourceIndex": 3,
+    "front": "assets/aim-xbox/layer-c35259994f06.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Action buttons",
+    "sourceIndex": 4,
+    "front": "assets/aim-xbox/layer-d2fe8d0c94d9.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Action buttons",
+    "sourceIndex": 5,
+    "front": "assets/aim-xbox/layer-ae23f65d626f.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Action buttons",
+    "sourceIndex": 6,
+    "front": "assets/aim-xbox/layer-5855717c4ad9.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Action buttons",
+    "sourceIndex": 7,
+    "front": "assets/aim-xbox/layer-54c6dbf7c79f.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Action buttons",
+    "sourceIndex": 8,
+    "front": "assets/aim-xbox/layer-5b69452c31f6.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "D-pad",
+    "sourceIndex": 0,
+    "front": "assets/aim-xbox/layer-955bcce9a4ac-studio.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "D-pad",
+    "sourceIndex": 1,
+    "front": "assets/aim-xbox/layer-2bfed0565f15.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "D-pad",
+    "sourceIndex": 2,
+    "front": "assets/aim-xbox/layer-29ad16e17a92.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "D-pad",
+    "sourceIndex": 3,
+    "front": "assets/aim-xbox/layer-9b5057491eca.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "D-pad",
+    "sourceIndex": 4,
+    "front": "assets/aim-xbox/layer-7918824c4f02.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "D-pad",
+    "sourceIndex": 5,
+    "front": "assets/aim-xbox/layer-87e1686d568b.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "D-pad",
+    "sourceIndex": 6,
+    "front": "assets/aim-xbox/layer-5ad060c23453.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "D-pad",
+    "sourceIndex": 7,
+    "front": "assets/aim-xbox/layer-b42855b9fee8.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "D-pad",
+    "sourceIndex": 8,
+    "front": "assets/aim-xbox/layer-161a69f5ed4c.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Share / Options",
+    "sourceIndex": 0,
+    "front": "assets/aim-xbox/layer-1a5760b9bcb6.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Share / Options",
+    "sourceIndex": 1,
+    "front": "assets/aim-xbox/layer-65b3a8378ddd-studio.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Share / Options",
+    "sourceIndex": 2,
+    "front": "assets/aim-xbox/layer-38d3e4fb4a6d.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Share / Options",
+    "sourceIndex": 3,
+    "front": "assets/aim-xbox/layer-2068a07f7b0d.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Share / Options",
+    "sourceIndex": 4,
+    "front": "assets/aim-xbox/layer-d7d1f5d5f3c6.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Share / Options",
+    "sourceIndex": 5,
+    "front": "assets/aim-xbox/layer-452c8f8243a8.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Share / Options",
+    "sourceIndex": 6,
+    "front": "assets/aim-xbox/layer-eed99cb27bac.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Share / Options",
+    "sourceIndex": 7,
+    "front": "assets/aim-xbox/layer-a27c0c2ca707.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Triggers & bumpers",
+    "sourceIndex": 0,
+    "front": "assets/aim-xbox/layer-2d751b30631d-studio.webp",
+    "rear": "assets/aim-xbox/layer-10cbd0caa1c0-studio.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Triggers & bumpers",
+    "sourceIndex": 1,
+    "front": "assets/aim-xbox/layer-c47e5edc4972-studio.webp",
+    "rear": "assets/aim-xbox/layer-b3083e21ba3c-studio.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick base",
+    "sourceIndex": 0,
+    "front": "assets/aim-xbox/layer-fb193b44c64e-studio.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick base",
+    "sourceIndex": 1,
+    "front": "assets/aim-xbox/layer-106177737104.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick base",
+    "sourceIndex": 2,
+    "front": "assets/aim-xbox/layer-0c5add8ef78c.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick base",
+    "sourceIndex": 3,
+    "front": "assets/aim-xbox/layer-left-base-green.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick base",
+    "sourceIndex": 4,
+    "front": "assets/aim-xbox/layer-af66e8ec1624.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick base",
+    "sourceIndex": 5,
+    "front": "assets/aim-xbox/layer-a868df0932cf.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick base",
+    "sourceIndex": 6,
+    "front": "assets/aim-xbox/layer-68968918f7f2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick base",
+    "sourceIndex": 7,
+    "front": "assets/aim-xbox/layer-2a259ddf0ca7.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick base",
+    "sourceIndex": 0,
+    "front": "assets/aim-xbox/layer-c8e8aec982f2-studio.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick base",
+    "sourceIndex": 1,
+    "front": "assets/aim-xbox/layer-5a2bc6ab5d84.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick base",
+    "sourceIndex": 2,
+    "front": "assets/aim-xbox/layer-0446f8384e5c.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick base",
+    "sourceIndex": 3,
+    "front": "assets/aim-xbox/layer-cd5157f80e5c.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick base",
+    "sourceIndex": 4,
+    "front": "assets/aim-xbox/layer-6f0305d4da13.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick base",
+    "sourceIndex": 5,
+    "front": "assets/aim-xbox/layer-1b0e02f28ccf.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick base",
+    "sourceIndex": 6,
+    "front": "assets/aim-xbox/layer-9313ce3fe40f.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick base",
+    "sourceIndex": 7,
+    "front": "assets/aim-xbox/layer-affafe2f5226.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 0,
+    "front": "assets/aim-xbox/layer-e6fd4e4e07ee-studio.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 1,
+    "front": "assets/aim-xbox/layer-f1aee472ccd2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 2,
+    "front": "assets/aim-xbox/layer-10c50c6bc07e.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 3,
+    "front": "assets/aim-xbox/layer-466de1e3ee65.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 4,
+    "front": "assets/aim-xbox/layer-7c2b9ddb0215.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 5,
+    "front": "assets/aim-xbox/layer-d4164f9a5eeb.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 6,
+    "front": "assets/aim-xbox/layer-f8bf6bb6b9b0.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 7,
+    "front": "assets/aim-xbox/layer-f1aee472ccd2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 8,
+    "front": "assets/aim-xbox/layer-10c50c6bc07e.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 9,
+    "front": "assets/aim-xbox/layer-466de1e3ee65.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 10,
+    "front": "assets/aim-xbox/layer-7c2b9ddb0215.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 11,
+    "front": "assets/aim-xbox/layer-d4164f9a5eeb.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 12,
+    "front": "assets/aim-xbox/layer-f8bf6bb6b9b0.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 13,
+    "front": "assets/aim-xbox/layer-f1aee472ccd2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 14,
+    "front": "assets/aim-xbox/layer-10c50c6bc07e.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 15,
+    "front": "assets/aim-xbox/layer-466de1e3ee65.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 16,
+    "front": "assets/aim-xbox/layer-7c2b9ddb0215.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 17,
+    "front": "assets/aim-xbox/layer-d4164f9a5eeb.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 18,
+    "front": "assets/aim-xbox/layer-f8bf6bb6b9b0.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 19,
+    "front": "assets/aim-xbox/layer-60f2b7ea998b.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 20,
+    "front": "assets/aim-xbox/layer-b0d7fb0544d4.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 21,
+    "front": "assets/aim-xbox/layer-8267ff26c767.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 22,
+    "front": "assets/aim-xbox/layer-fcd75fe602e2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 23,
+    "front": "assets/aim-xbox/layer-173f7bff36fe.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 24,
+    "front": "assets/aim-xbox/layer-e6fd4e4e07ee-studio.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 25,
+    "front": "assets/aim-xbox/layer-60f2b7ea998b.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 26,
+    "front": "assets/aim-xbox/layer-b0d7fb0544d4.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 27,
+    "front": "assets/aim-xbox/layer-8267ff26c767.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 28,
+    "front": "assets/aim-xbox/layer-fcd75fe602e2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 29,
+    "front": "assets/aim-xbox/layer-e6fd4e4e07ee-studio.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 30,
+    "front": "assets/aim-xbox/layer-60f2b7ea998b.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 31,
+    "front": "assets/aim-xbox/layer-b0d7fb0544d4.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 32,
+    "front": "assets/aim-xbox/layer-8267ff26c767.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Left thumbstick",
+    "sourceIndex": 33,
+    "front": "assets/aim-xbox/layer-fcd75fe602e2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 0,
+    "front": "assets/aim-xbox/layer-d198eeee7dba-studio.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 1,
+    "front": "assets/aim-xbox/layer-139ee5026aea.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 2,
+    "front": "assets/aim-xbox/layer-3f9e1f406e4f.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 3,
+    "front": "assets/aim-xbox/layer-01afa757d70c.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 4,
+    "front": "assets/aim-xbox/layer-d02a7e92630e.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 5,
+    "front": "assets/aim-xbox/layer-6eefde66cc80.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 6,
+    "front": "assets/aim-xbox/layer-99e30fdc7ab1.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 7,
+    "front": "assets/aim-xbox/layer-139ee5026aea.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 8,
+    "front": "assets/aim-xbox/layer-3f9e1f406e4f.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 9,
+    "front": "assets/aim-xbox/layer-01afa757d70c.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 10,
+    "front": "assets/aim-xbox/layer-d02a7e92630e.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 11,
+    "front": "assets/aim-xbox/layer-6eefde66cc80.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 12,
+    "front": "assets/aim-xbox/layer-99e30fdc7ab1.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 13,
+    "front": "assets/aim-xbox/layer-139ee5026aea.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 14,
+    "front": "assets/aim-xbox/layer-3f9e1f406e4f.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 15,
+    "front": "assets/aim-xbox/layer-01afa757d70c.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 16,
+    "front": "assets/aim-xbox/layer-d02a7e92630e.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 17,
+    "front": "assets/aim-xbox/layer-6eefde66cc80.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 18,
+    "front": "assets/aim-xbox/layer-99e30fdc7ab1.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 19,
+    "front": "assets/aim-xbox/layer-d2bd8ff5addb.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 20,
+    "front": "assets/aim-xbox/layer-2a3be81b65e2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 21,
+    "front": "assets/aim-xbox/layer-a9e9a764ade2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 22,
+    "front": "assets/aim-xbox/layer-ba3fbaac3f92.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 23,
+    "front": "assets/aim-xbox/layer-9e177dc36f12.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 24,
+    "front": "assets/aim-xbox/layer-d198eeee7dba-studio.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 25,
+    "front": "assets/aim-xbox/layer-d2bd8ff5addb.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 26,
+    "front": "assets/aim-xbox/layer-2a3be81b65e2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 27,
+    "front": "assets/aim-xbox/layer-a9e9a764ade2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 28,
+    "front": "assets/aim-xbox/layer-ba3fbaac3f92.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 29,
+    "front": "assets/aim-xbox/layer-d198eeee7dba-studio.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 30,
+    "front": "assets/aim-xbox/layer-d2bd8ff5addb.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 31,
+    "front": "assets/aim-xbox/layer-2a3be81b65e2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 32,
+    "front": "assets/aim-xbox/layer-a9e9a764ade2.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Right thumbstick",
+    "sourceIndex": 33,
+    "front": "assets/aim-xbox/layer-ba3fbaac3f92.webp",
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "TMR sensors",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "TMR sensors",
+    "sourceIndex": 1,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Rear grips",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Rear grips",
+    "sourceIndex": 1,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-7671d712f542.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Rear grips",
+    "sourceIndex": 2,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-73cfc58759c4.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Rear grips",
+    "sourceIndex": 3,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-b298d8e1748e.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Rear grips",
+    "sourceIndex": 4,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-b8e33d20aa58.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Rear grips",
+    "sourceIndex": 5,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-a96b144e8d69.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Rear paddles",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Rear paddles",
+    "sourceIndex": 1,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-8e3cb1aa12f4.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Rear paddles",
+    "sourceIndex": 2,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-df8d43e63319.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper left paddle",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-979c5ee69a59.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper left paddle",
+    "sourceIndex": 1,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-3d6366b4a772.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper left paddle",
+    "sourceIndex": 2,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-759bd0429f8b.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper left paddle",
+    "sourceIndex": 3,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-95cbd8398964.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper left paddle",
+    "sourceIndex": 4,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-837e85dbda5f.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper left paddle",
+    "sourceIndex": 5,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-6da09bcad5b2.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower left paddle",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-0f27e816e508.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower left paddle",
+    "sourceIndex": 1,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-53ca49fdfeb2.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower left paddle",
+    "sourceIndex": 2,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-7cfc04c7632a.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower left paddle",
+    "sourceIndex": 3,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-892e17be512b.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower left paddle",
+    "sourceIndex": 4,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-44d353260821.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower left paddle",
+    "sourceIndex": 5,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-782a0dcb5fd2.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper right paddle",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-3b16bdc2abbe.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper right paddle",
+    "sourceIndex": 1,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-6cfe44b1dc42.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper right paddle",
+    "sourceIndex": 2,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-e3f72778f7b8.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper right paddle",
+    "sourceIndex": 3,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-391811549f45.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper right paddle",
+    "sourceIndex": 4,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-e9f361677cd4.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Upper right paddle",
+    "sourceIndex": 5,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-1b0590a3e413.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower right paddle",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-f8fe389daed9.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower right paddle",
+    "sourceIndex": 1,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-d6daa30774e0.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower right paddle",
+    "sourceIndex": 2,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-fa9408c11532.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower right paddle",
+    "sourceIndex": 3,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-cddd3c9a9975.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower right paddle",
+    "sourceIndex": 4,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-209c98379cef.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Lower right paddle",
+    "sourceIndex": 5,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-4f3722db9cb3.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Smart triggers",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Smart triggers",
+    "sourceIndex": 1,
+    "front": null,
+    "rear": "assets/aim-xbox/layer-196f9769dd32.webp"
+  },
+  {
+    "platform": "xbox",
+    "part": "Vibration motors",
+    "sourceIndex": 0,
+    "front": null,
+    "rear": null
+  },
+  {
+    "platform": "xbox",
+    "part": "Vibration motors",
+    "sourceIndex": 1,
+    "front": null,
+    "rear": null
+  }
+]

@@ -1,0 +1,32 @@
+<cb-dialog label="Add to designs" [showHeading]="true" (closed)="closed.emit()">
+  <form class="grid gap-4" (submit)="publish($event, designName.value, description.value)">
+    <label class="grid gap-1 text-sm font-semibold"
+      >Design name<input
+        #designName
+        required
+        maxlength="100"
+        autofocus
+        class="rounded-xl border border-divider bg-surface-raised p-3"
+    /></label>
+    <label class="grid gap-1 text-sm font-semibold"
+      >Description<textarea
+        #description
+        required
+        maxlength="600"
+        rows="3"
+        class="rounded-xl border border-divider bg-surface-raised p-3"
+      ></textarea>
+    </label>
+    @if (publishError()) {
+      <p role="alert" class="text-error">{{ publishError() }}</p>
+    }
+    <div class="flex gap-2">
+      <button type="submit" class="action-pill action-pill-primary" [disabled]="publishing()">
+        {{ publishing() ? 'Publishing…' : 'Publish design' }}
+      </button>
+      <button type="button" class="action-pill" [disabled]="publishing()" (click)="closed.emit()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</cb-dialog>

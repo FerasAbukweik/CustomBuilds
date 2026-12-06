@@ -1,0 +1,26 @@
+@reference '../../../../../styles.css';
+
+.hero-film {
+  @apply pointer-events-none fixed inset-0 overflow-hidden;
+}
+.hero-film::after {
+  content: '';
+  @apply pointer-events-none absolute inset-0;
+  background:
+    linear-gradient(to bottom, var(--color-film-edge), transparent 22%),
+    linear-gradient(to top, var(--color-film-edge), transparent 46%), var(--color-film-shade);
+}
+
+#film {
+  @apply block size-full object-cover;
+}
+
+/* Size the Xbox picture to cover the viewport without showing the source's black bars. */
+.hero-film-letterboxed #film:not(:fullscreen) {
+  @apply absolute top-1/2 left-1/2 h-auto max-w-none -translate-x-1/2 -translate-y-1/2;
+  width: max(100%, calc(100dvh * 1920 / 968));
+  aspect-ratio: 1920 / 1080;
+}
+#film:fullscreen {
+  @apply pointer-events-auto bg-black object-contain;
+}

@@ -1,0 +1,171 @@
+<cb-hero-film [platform]="data()" />
+<!-- BEGIN: Screen Edge Arrows -->
+<div class="pointer-events-none fixed inset-y-0 left-3 flex items-center z-40">
+  <span class="text-slate-400/60 text-xl font-light select-none">&lt;</span>
+</div>
+<div class="pointer-events-none fixed inset-y-0 right-3 flex items-center z-40">
+  <span class="text-slate-400/60 text-xl font-light select-none">&gt;</span>
+</div>
+<!-- END: Screen Edge Arrows -->
+<!-- BEGIN: Master Page Wrapper -->
+<div
+  class="product-layout relative z-10 max-w-[1440px] mx-auto min-h-screen px-6 py-6 flex flex-col justify-between"
+>
+  <!-- BEGIN: Main Grid Stage -->
+  <main class="grid gap-6 my-auto pt-6 pb-2 items-center relative" data-purpose="hero-stage">
+    <!-- ==============================================
+           LEFT COLUMN: Controller preview and accessories
+           ============================================== -->
+    <section class="flex flex-col gap-6 z-20" data-purpose="left-rail">
+      <!-- Front controller preview -->
+      <article
+        class="bg-glass-dark frosted-glass border border-glass-edge/18 rounded-3xl p-4 text-white shadow-xl relative overflow-hidden group hover:border-glass-edge/30 transition-all max-w-[260px]"
+        data-purpose="front-preview-card"
+      >
+        <img
+          class="w-full rounded-2xl border border-glass-edge/20"
+          [src]="data().media.front"
+          width="720"
+          [height]="data().media.frontHeight"
+          [alt]="'Front view of the ' + data().name"
+        />
+        <div class="mt-3">
+          <h3 class="text-sm font-bold">{{ data().name }}</h3>
+          <p class="text-xs text-zinc-300">{{ data().finish }}</p>
+        </div>
+      </article>
+      <!-- Accessories overview -->
+      <article
+        class="bg-surface-raised rounded-3xl p-5 shadow-card-white border border-glass-edge max-w-[275px] transition-transform hover:-translate-y-1"
+        data-purpose="testimonial-card"
+      >
+        <div class="text-xs font-bold text-ink mb-2.5">The finishing touches</div>
+        <p class="text-[13px] text-muted leading-snug mb-4">
+          Pair your build with thumbstick caps, grips, and cases.
+        </p>
+        <a class="action-pill" routerLink="/accessories">Shop accessories</a>
+      </article>
+    </section>
+
+    <!-- ==============================================
+           RIGHT COLUMN: Featured accessory, customizer, and triggers
+           ============================================== -->
+    <section
+      class="flex flex-col gap-6 z-20 ml-auto w-full max-w-[310px]"
+      data-purpose="right-rail"
+    >
+      <cb-featured-accessory />
+      <!-- Customizer introduction -->
+      <div
+        class="rounded-[22px] bg-glass-surface frosted-glass px-[18px] py-3.5"
+        data-purpose="discord-community-invite"
+      >
+        <h3 class="text-lg font-extrabold text-ink leading-tight">Make it yours</h3>
+        <p class="text-[13px] font-normal text-muted mt-1.5 leading-[1.45]">
+          Build from scratch or start with one of our ready-made controller designs.
+        </p>
+        <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-raised text-ink text-xs font-bold shadow-button-soft hover:shadow-lg hover:scale-105 active:scale-95 transition-all"
+            routerLink="/customize"
+          >
+            Open customizer
+          </a>
+          <a
+            class="inline-flex min-h-10 items-center gap-1 text-xs font-bold text-ink hover:underline"
+            routerLink="/customize/designs"
+          >
+            Browse designs <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <!-- Bottom Card: Controller Rear View & Trigger Specs Card -->
+      <article
+        class="bg-glass-card frosted-glass rounded-3xl p-4 relative shadow-card-glass border border-glass-edge/65"
+        data-purpose="trigger-specs-card"
+      >
+        <img
+          class="w-full rounded-2xl border border-glass-edge/65"
+          [src]="data().media.rear"
+          width="720"
+          [height]="data().media.rearHeight"
+          [alt]="'Close-up of the rear triggers on the ' + data().label + ' controller'"
+        />
+        <!-- Bottom Card Headline -->
+        <h4 class="text-xs font-bold text-ink mt-2 leading-snug">Choose your trigger finish</h4>
+        <!-- Card Action Row -->
+        <div class="flex items-center justify-between mt-3 pt-2 border-t border-divider/60">
+          <small class="text-[10px] text-muted">
+            <a [href]="data().media.rearCredit.source" target="_blank" rel="noopener noreferrer">{{
+              data().media.rearCredit.author
+            }}</a>
+            ·
+            <a
+              [href]="data().media.rearCredit.licenseUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Photo cropped for this card"
+              >{{ data().media.rearCredit.license }}</a
+            >
+          </small>
+          <button
+            routerLink="/customize"
+            class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-raised text-ink text-[10px] font-bold shadow-xs hover:shadow transition-all border border-divider"
+          >
+            <svg class="w-2.5 h-2.5 stroke-current stroke-2 fill-none" viewbox="0 0 24 24">
+              <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            Customize
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+  <!-- END: Main Grid Stage -->
+  <!-- BEGIN: Lower Left Product Purchase Section -->
+  <footer class="w-full pt-4 pb-2 z-30" data-purpose="hero-purchase-footer">
+    <div class="max-w-xl">
+      <!-- Eyebrow Subtitle -->
+      <p class="text-xs font-medium text-muted tracking-wide mb-1 font-mono">
+        CUSTOMBUILDS / {{ data().family.toUpperCase() }}
+      </p>
+      <!-- Big Two-tier Headline -->
+      <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-ink leading-tight">
+        <span class="inline-flex items-center">Build your</span><br />
+        <span class="inline-flex items-center">own {{ data().name }}.</span>
+      </h1>
+      <!-- Action Button Duo -->
+      <div class="purchase-actions mt-3.5 flex items-center gap-4">
+        <!-- Open the customizer -->
+        <button
+          routerLink="/customize"
+          class="flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-hero-action text-on-accent font-bold text-sm shadow-button-soft hover:shadow-xl hover:scale-[1.03] active:scale-95 transition-all"
+        >
+          <svg class="w-4 h-4 stroke-current stroke-2 fill-none" viewbox="0 0 24 24">
+            <path
+              d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+          Customize yours
+        </button>
+        <!-- Watch the film Button -->
+        <button
+          class="bg-glass-secondary frosted-glass border border-glass-edge/35 flex items-center gap-2 px-6 py-3.5 rounded-full text-slate-ink font-bold text-sm hover:bg-surface-raised/40 active:scale-95 transition-all"
+        >
+          <!-- Play Arrow SVG -->
+          <svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Watch the film
+        </button>
+      </div>
+    </div>
+  </footer>
+  <!-- END: Lower Left Product Purchase Section -->
+</div>
+<!-- END: Master Page Wrapper -->
+<!-- BEGIN: Interactive Canvas Tilt & Light Micro-Interactions -->
+
+<!-- END: Interactive Canvas Tilt & Light Micro-Interactions -->

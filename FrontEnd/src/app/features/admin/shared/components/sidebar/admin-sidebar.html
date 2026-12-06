@@ -1,0 +1,52 @@
+<aside
+  class="relative z-10 border-b border-glass-edge bg-navigation-surface frosted-glass lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:border-e lg:border-b-0"
+>
+  <div class="flex items-center justify-between gap-3 px-5 py-3 lg:py-7">
+    <a
+      routerLink="/admin/overview"
+      class="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-field-focus"
+      (click)="menuOpen.set(false)"
+    >
+      <img src="https://res.cloudinary.com/ql2qkgn5/image/upload/v1796484395/custombuilds/site/custombuilds-svg.svg" width="28" height="28" alt="" />
+      <span
+        ><strong class="block leading-tight">CustomBuilds</strong
+        ><span class="text-xs text-muted">Administration</span></span
+      >
+    </a>
+    <cb-theme-toggle class="ms-auto" />
+    <button
+      type="button"
+      class="action-pill lg:hidden"
+      aria-controls="admin-navigation"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      {{ menuOpen() ? 'Close' : 'Menu' }}
+    </button>
+  </div>
+  <div
+    id="admin-navigation"
+    class="flex-1 flex-col gap-4 px-4 pb-4 lg:flex"
+    [class.hidden]="!menuOpen()"
+    [class.flex]="menuOpen()"
+  >
+    <nav aria-label="Admin navigation" class="grid gap-1">
+      @for (section of sections; track section.label) {
+        <a
+          [routerLink]="section.route"
+          routerLinkActive="bg-graphite text-on-graphite"
+          ariaCurrentWhenActive="page"
+          class="flex min-h-11 items-center rounded-full px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-field-focus"
+          (click)="menuOpen.set(false)"
+          >{{ section.label }}</a
+        >
+      }
+    </nav>
+  </div>
+  <div class="flex justify-end px-4 pb-4 lg:block">
+    <a routerLink="/" class="action-pill gap-2 text-sm lg:w-full">
+      <span aria-hidden="true">←</span>
+      Back to storefront
+    </a>
+  </div>
+</aside>

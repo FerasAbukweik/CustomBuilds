@@ -1,0 +1,249 @@
+@import 'tailwindcss' source(none);
+@source './app';
+
+@theme static {
+  --color-ink: #161b28;
+  --color-graphite: #262b36;
+  --color-graphite-hover: #353b49;
+  --color-charcoal: #24262a;
+  --color-muted: #475569;
+  --color-slate-ink: #263342;
+  --color-notification-ink: #202632;
+  --color-platform-focus: #496598;
+  --color-field-focus: #2864c9;
+  --color-navigation-focus: #a64b10;
+  --color-selection: #bf612b;
+  --color-skeleton: #d0cfcc;
+  --color-controller-shadow: #434d5540;
+  --color-controller-glow: #adb9c03b;
+  --color-photo-blend: #ecebe7;
+  --color-studio-paper: #e5e4df;
+  --color-studio-cool: #cbd4db;
+  --color-divider: #c6c8cc;
+  --color-line: #ddd;
+  --color-canvas: #e9e9e6;
+  --color-canvas-light: #f4f3ef;
+  --color-canvas-middle: #e6e7e4;
+  --color-canvas-edge: #d7dbde;
+  --color-navigation-surface: rgb(242 243 242 / 68%);
+  --color-glass-surface: rgb(249 249 247 / 74%);
+  --color-glass-card: rgb(240 239 235 / 72%);
+  --color-glass-dark: rgb(35 36 39 / 76%);
+  --color-glass-secondary: rgb(120 118 115 / 28%);
+  --color-glass-edge: #fff;
+  --color-glass-highlight: rgb(255 255 255 / 35%);
+  --color-surface-raised: #fff;
+  --color-hero-action: #fff;
+  --color-on-graphite: #fff;
+  --color-on-accent: #262b36;
+  --color-product-backdrop: #e5e4df;
+  --color-swatch-default: #e5e4df;
+  --color-scrim: #161b28;
+  --color-film-shade: transparent;
+  --color-film-edge: transparent;
+  --color-skeleton-shine: rgb(255 255 255 / 42%);
+  --color-accent: #ee7023;
+  --color-accent-strong: #b95325;
+  --color-accent-text: #94421d;
+  --color-error: #a82232;
+  --color-price: #20744a;
+  --color-accent-soft: #ffb27e;
+  --radius-panel: 1.5rem;
+  --shadow-panel: 0 10px 35px #161b2810;
+  --shadow-button-soft: 0 10px 25px -5px rgb(0 0 0 / 18%);
+  --shadow-card-glass: 0 20px 40px -15px rgb(0 0 0 / 12%), 0 0 0 1px rgb(255 255 255 / 50%);
+  --shadow-card-white: 0 25px 45px -10px rgb(60 60 60 / 14%), 0 0 0 1px rgb(255 255 255 / 95%);
+}
+
+/* Keep photographic surfaces neutral while the interface moves to cool graphite. */
+.darktheme {
+  color-scheme: dark;
+  --color-ink: #f3f1ed;
+  --color-graphite: #e0e4ea;
+  --color-graphite-hover: #f3f4f5;
+  --color-on-graphite: #1b2027;
+  --color-charcoal: #181d24;
+  --color-muted: #bcc4cd;
+  --color-slate-ink: #dae1e9;
+  --color-notification-ink: #edf0f2;
+  --color-platform-focus: #aac5ef;
+  --color-field-focus: #9fc5ff;
+  --color-navigation-focus: #ffb782;
+  --color-selection: #ef995e;
+  --color-accent: #f09861;
+  --color-accent-strong: #ffa76e;
+  --color-accent-text: #ffb587;
+  --color-accent-soft: #f1b68c;
+  --color-error: #ffa1a5;
+  --color-price: #91d8ac;
+  --color-canvas: #191d23;
+  --color-canvas-light: #171b21;
+  --color-canvas-middle: #1d2229;
+  --color-canvas-edge: #202730;
+  --color-studio-paper: #22272e;
+  --color-studio-cool: #2d3843;
+  --color-navigation-surface: rgb(38 44 52 / 92%);
+  --color-glass-surface: rgb(34 39 47 / 94%);
+  --color-glass-card: rgb(39 45 54 / 92%);
+  --color-glass-dark: rgb(22 26 32 / 94%);
+  --color-glass-secondary: rgb(35 41 50 / 88%);
+  --color-surface-raised: #373f49;
+  --color-hero-action: #f2efe9;
+  --color-glass-edge: #505b68;
+  --color-glass-highlight: rgb(233 240 248 / 9%);
+  --color-divider: #74808d;
+  --color-line: #48525e;
+  --color-controller-shadow: rgb(2 4 8 / 75%);
+  --color-controller-glow: rgb(158 177 193 / 12%);
+  --color-product-backdrop: #c2c6c8;
+  --color-photo-blend: transparent;
+  --color-scrim: #03060b;
+  --color-film-shade: rgb(14 18 23 / 10%);
+  --color-film-edge: rgb(10 14 19 / 88%);
+  --color-skeleton: #323941;
+  --color-skeleton-shine: rgb(216 227 238 / 12%);
+  --shadow-panel: 0 10px 35px rgb(3 6 10 / 25%);
+  --shadow-button-soft: 0 6px 20px -5px rgb(0 0 0 / 38%);
+  --shadow-card-glass: 0 16px 38px -16px rgb(0 0 0 / 46%);
+  --shadow-card-white: 0 14px 32px -14px rgb(0 0 0 / 42%);
+}
+
+@utility frosted-glass {
+  @apply backdrop-blur-lg backdrop-saturate-150 inset-shadow-[0_1px_0_var(--color-glass-highlight)];
+}
+
+:root {
+  --gutter: clamp(20px, 3vw, 60px);
+}
+
+@layer base {
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    @apply bg-canvas text-ink;
+    font-family: system-ui, sans-serif;
+  }
+
+  input::placeholder {
+    @apply text-muted;
+  }
+
+  button:enabled,
+  summary {
+    @apply cursor-pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .header-icon-button {
+    @apply inline-grid size-9 shrink-0 place-items-center rounded-full border border-glass-edge/65 bg-navigation-surface p-0 text-slate-ink shadow-sm frosted-glass transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-field-focus;
+  }
+
+  .page {
+    @apply mx-auto w-full max-w-[88rem] px-[clamp(16px,3.5vw,56px)] pt-[clamp(10px,2vw,28px)] pb-[clamp(36px,6vw,88px)];
+  }
+
+  .studio {
+    @apply max-w-full min-h-[72vh] p-[clamp(18px,3vw,54px)];
+  }
+
+  .page h1 {
+    @apply mt-0 mb-6 text-[clamp(2rem,4vw,3.65rem)] leading-[1.02] font-bold tracking-[-.055em] text-balance;
+  }
+
+  .studio h1 {
+    @apply mt-3 mb-7 text-[clamp(32px,4vw,64px)] leading-[1.06] font-extrabold tracking-[-0.055em];
+  }
+
+  .page h2 {
+    @apply mt-0 mb-4 text-[clamp(1.12rem,1.65vw,1.5rem)] leading-tight font-bold tracking-tight;
+  }
+
+  .studio h2 {
+    @apply my-3.5 text-[clamp(20px,2vw,30px)] leading-[1.2] font-[750];
+  }
+
+  .page h3 {
+    @apply font-bold;
+  }
+
+  .panel {
+    @apply min-w-0 rounded-panel border border-glass-edge bg-navigation-surface frosted-glass p-[clamp(18px,2vw,32px)] shadow-panel;
+  }
+
+  .panel p {
+    @apply my-3;
+  }
+  .panel p strong {
+    @apply block;
+  }
+
+  .page :where(button),
+  .studio :where(button),
+  .page input {
+    @apply rounded-3xl border border-divider bg-surface-raised px-4 py-2.5 font-semibold;
+  }
+
+  .page :where(button):hover,
+  .studio :where(button):hover {
+    @apply border-accent;
+  }
+
+  .action-pill {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-divider bg-surface-raised px-4 py-2.5 text-center leading-[1.3] font-semibold text-ink no-underline;
+  }
+
+  .action-pill-primary {
+    @apply border-graphite bg-graphite text-on-graphite;
+  }
+  .action-pill:hover {
+    @apply border-accent;
+  }
+  .action-pill:focus-visible {
+    @apply outline-2 outline-offset-3 outline-accent;
+  }
+  .action-row {
+    @apply flex flex-wrap items-center gap-2.5;
+  }
+
+  .empty-state {
+    @apply mx-auto mt-[clamp(20px,6vh,68px)] max-w-[44rem] p-[clamp(24px,5vw,60px)] text-center;
+  }
+  .empty-state .action-row {
+    @apply mt-5 justify-center;
+  }
+
+  .surface-frame {
+    @apply min-w-0 overflow-hidden rounded-panel border-[3px] border-glass-edge/90 bg-navigation-surface shadow-card-glass frosted-glass;
+  }
+  .media-well {
+    @apply flex min-w-0 items-center justify-center overflow-hidden bg-product-backdrop;
+  }
+  .media-well img {
+    @apply size-full object-contain mix-blend-multiply;
+  }
+  .category-label {
+    @apply block text-xs font-semibold tracking-[.1em] text-muted uppercase;
+  }
+  .page :is(a, button, input, summary):focus-visible {
+    @apply outline-2 outline-offset-2 outline-field-focus;
+  }
+  .split {
+    @apply mt-6 grid items-start gap-6 min-[850px]:grid-cols-[minmax(0,1.5fr)_minmax(260px,1fr)];
+  }
+}

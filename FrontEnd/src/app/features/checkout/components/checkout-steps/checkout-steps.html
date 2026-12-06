@@ -1,0 +1,66 @@
+@for (
+  title of ['Contact & Shipping', 'Delivery Method', 'Payment Details', 'Final Review'];
+  track title;
+  let i = $index
+) {
+  <section class="checkout-step border-t border-graphite/12 py-3">
+    <h3>
+      <button type="button" [disabled]="step() < i + 1" (click)="step.set(i + 1)">
+        {{ i + 1 }} · {{ title }}
+      </button>
+    </h3>
+    <div [hidden]="step() !== i + 1">
+      @if (i === 0) {
+        <form (submit)="continueToDelivery($event)">
+          <label
+            >Email<input
+              type="email"
+              [value]="accountEmail()"
+              readonly
+              required
+              placeholder="shopper@example.com" /></label
+          >
+          <cb-shipping-address-picker [(address)]="address" />
+          <button type="submit" [disabled]="!address().trim()">Continue to delivery</button>
+        </form>
+      }
+      @if (i === 1) {
+        <label
+          ><input
+            type="radio"
+            name="delivery"
+            [checked]="delivery() === 0"
+            (change)="delivery.set(0)"
+          />
+          Standard · Included</label
+        ><label
+          ><input
+            type="radio"
+            name="delivery"
+            [checked]="delivery() === expressDeliveryFee"
+            (change)="delivery.set(expressDeliveryFee)"
+          />
+          Express · {{ expressDeliveryFee | currency }}</label
+        ><button (click)="continueToPayment()">Continue to payment</button>
+        @if (error()) {
+          <p class="text-error" role="alert">{{ error() }}</p>
+        }
+      }
+      @if (i === 2) {
+        <p>Test checkout · No charge</p>
+        <button (click)="step.set(4)">Review order</button>
+      }
+      @if (i === 3) {
+        <p class="my-3 whitespace-pre-line wrap-anywhere text-sm text-muted">{{ address() }}</p>
+        <p>
+          {{ delivery() ? 'Express' : 'Standard' }} delivery · Total
+          {{ subtotal() + delivery() | currency }}
+        </p>
+        @if (error()) {
+          <p class="text-error" role="alert">{{ error() }}</p>
+        }
+        <button type="button" (click)="placed.emit()">Place order</button>
+      }
+    </div>
+  </section>
+}

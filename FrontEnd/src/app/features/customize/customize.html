@@ -1,0 +1,216 @@
+<main class="studio photo-studio">
+  @let imagePreview = data().imagePreview;
+  @let previewReady = controllerPreview()?.ready();
+  <section class="preview text-center" aria-labelledby="studio-title">
+    <h1 id="studio-title">{{ imagePreview.studio }}</h1>
+    <div class="preview-body grid min-w-0 justify-items-center gap-2 max-[849px]:gap-1">
+      <cb-controller-preview
+        class="controller-layers"
+        [controllerType]="data().type"
+        [selection]="selection()"
+        [view]="previewView()"
+        shadow="studio"
+      />
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <div
+          class="preview-view-controls flex gap-1 rounded-full border border-glass-edge bg-navigation-surface frosted-glass p-1"
+          role="group"
+          aria-label="Controller view"
+        >
+          <button
+            class="border-transparent bg-transparent px-3.5 py-1.5 text-[.78rem]"
+            type="button"
+            [attr.aria-pressed]="!rear()"
+            (click)="rear.set(false)"
+          >
+            {{ imagePreview.viewNames.top }}
+          </button>
+          <button
+            class="border-transparent bg-transparent px-3.5 py-1.5 text-[.78rem]"
+            type="button"
+            [attr.aria-pressed]="rear()"
+            (click)="rear.set(true)"
+          >
+            {{ imagePreview.viewNames.bottom }}
+          </button>
+        </div>
+        <cb-featured-design />
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-frame configuration" aria-label="Configuration">
+    <nav
+      class="parts flex flex-col bg-canvas-light/65 gap-[5px] overflow-auto overscroll-contain border-e border-graphite/10"
+      aria-label="Controller parts"
+    >
+      @for (entry of visibleParts(); track entry.index) {
+        <button
+          type="button"
+          class="flex flex-none items-center gap-2 text-start border-transparent bg-transparent aria-pressed:border-graphite aria-pressed:bg-graphite aria-pressed:text-on-graphite hover:aria-[pressed=false]:bg-surface-raised/75"
+          [title]="entry.part.name"
+          [attr.aria-pressed]="stage() === entry.index"
+          (click)="step(entry.index); optionsPane.scrollTop = 0"
+        >
+          <svg
+            class="size-5 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path [attr.d]="partIcon(entry.part.name)" />
+          </svg>
+          <span>{{ entry.part.name }}</span>
+        </button>
+      }
+    </nav>
+
+    <div class="part-editor grid min-h-0 grid-rows-[auto_minmax(0,1fr)]">
+      <div
+        class="part-heading flex items-center justify-between gap-2 border-b border-graphite/10 bg-surface-raised/30 p-[clamp(10px,1.4vw,20px)] max-[849px]:px-2 max-[849px]:py-1"
+      >
+        @if (currentOption(); as option) {
+          <div class="flex min-w-0 items-center gap-3 max-[849px]:gap-2">
+            <span
+              class="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-graphite/15 max-[849px]:size-7 max-[849px]:rounded-lg"
+              [style.background-color]="option.color"
+              aria-hidden="true"
+            >
+              @if (option.thumbnail; as thumbnail) {
+                <img [src]="thumbnail" alt="" class="size-full object-cover" />
+              }
+            </span>
+            <div class="min-w-0">
+              <h2
+                class="m-0 text-[clamp(1rem,2vw,1.55rem)] max-[849px]:truncate max-[849px]:text-sm"
+              >
+                {{ currentPart().name }}
+              </h2>
+              <p
+                class="mt-[3px] mb-0 text-[.78rem] max-[849px]:mt-0 max-[849px]:flex max-[849px]:items-baseline max-[849px]:gap-1.5 max-[849px]:text-[.7rem]"
+                aria-live="polite"
+              >
+                <span class="min-w-0 max-[849px]:truncate" [title]="option.name">{{
+                  option.name
+                }}</span>
+                <strong
+                  class="ms-[5px] inline-block shrink-0 whitespace-nowrap text-accent-text max-[849px]:ms-0"
+                  >{{ option.price ? '+' + (option.price | currency) : 'Included' }}</strong
+                >
+              </p>
+            </div>
+          </div>
+        }
+        <button
+          class="reset-build inline-flex min-h-9 flex-none items-center gap-1.5 self-center border-graphite/15 bg-glass-surface frosted-glass px-[11px] py-1.5 text-xs text-graphite hover:border-accent-strong hover:bg-surface-raised max-[849px]:size-9 max-[849px]:justify-center max-[849px]:p-0"
+          type="button"
+          title="Reset build"
+          (click)="reset(); optionsPane.scrollTop = 0"
+        >
+          <svg
+            class="size-[15px] flex-none"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 10a9 9 0 1 1 2 8m-2-8V4m0 6h6" />
+          </svg>
+          <span class="max-[849px]:sr-only">Reset build</span>
+        </button>
+      </div>
+      <div
+        #optionsPane
+        class="build-options overflow-auto overscroll-contain px-[clamp(10px,1.4vw,20px)] pt-2.5 pb-4"
+      >
+        <cb-finish-picker
+          [stage]="stage()"
+          [position]="selection()[stage()]"
+          (picked)="select($event)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <footer
+    class="panel build-bar relative z-2 col-span-full flex flex-wrap items-center gap-x-3 gap-y-1.5 border-2 px-4 py-2 shadow-card-glass sm:px-6"
+  >
+    @if (inventoryError()) {
+      <p class="basis-full text-sm text-error" role="alert">{{ inventoryError() }}</p>
+    }
+    <details class="build-summary me-auto">
+      <summary class="cursor-pointer text-sm font-semibold">
+        Build summary
+        @if (customizations().length) {
+          <span class="ms-1 rounded-full bg-graphite/10 px-2 py-0.5 text-xs">{{
+            customizations().length
+          }}</span>
+        }
+      </summary>
+      <div
+        class="panel summary-panel absolute start-0 bottom-[calc(100%+8px)] max-h-[min(48dvh,460px)] w-[min(100%,430px)] overflow-auto overscroll-contain p-3.5"
+      >
+        <h2 class="mt-0 mb-2 text-base">{{ imagePreview.model }}</h2>
+        @if (customizations().length) {
+          <dl>
+            @for (entry of customizations(); track entry.index) {
+              @let option = entry.part.options[selection()[entry.index]];
+              <div
+                class="flex justify-between gap-3 border-t border-graphite/10 py-1.5 text-[.79rem]"
+              >
+                <dt>
+                  {{ entry.part.name }}<small class="block text-muted">{{ option.name }}</small>
+                </dt>
+                <dd class="whitespace-nowrap">
+                  {{ option.price ? '+' + (option.price | currency) : 'Included' }}
+                </dd>
+              </div>
+            }
+          </dl>
+        } @else {
+          <small class="block text-muted">No customizations selected yet.</small>
+        }
+      </div>
+    </details>
+    <div class="build-total grid leading-[1.15]">
+      <small class="text-muted">Total</small
+      ><strong class="text-lg text-price tabular-nums">{{ total() | currency }}</strong>
+    </div>
+    <button
+      class="action-pill action-pill-primary add-build min-h-10 whitespace-nowrap px-5 text-sm"
+      type="button"
+      [disabled]="!available()"
+      [class.opacity-50]="!available()"
+      (click)="add()"
+    >
+      Add to cart
+    </button>
+    @if (isAdmin()) {
+      <button
+        type="button"
+        class="action-pill min-h-10 px-4 text-sm disabled:opacity-60"
+        aria-haspopup="dialog"
+        [disabled]="total() === null || !!inventoryError() || !previewReady || publishForm()"
+        (click)="publishForm.set(true)"
+      >
+        Add to designs
+      </button>
+    }
+    @if (added()) {
+      <a class="action-pill cart-link min-h-9 px-3 py-[7px] text-[.82rem]" routerLink="/cart"
+        >View cart</a
+      >
+    }
+  </footer>
+</main>
+
+@if (publishForm()) {
+  <cb-publish-design-dialog [selection]="selection()" (closed)="publishForm.set(false)" />
+}

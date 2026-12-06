@@ -1,0 +1,58 @@
+<footer class="frosted-glass">
+  <div class="footer-inner">
+    <div class="footer-body">
+      <div class="max-w-xs">
+        <a
+          class="footer-brand inline-flex items-center gap-2.5"
+          routerLink="/"
+          aria-label="CustomBuilds home"
+        >
+          <img src="https://res.cloudinary.com/ql2qkgn5/image/upload/v1796484395/custombuilds/site/custombuilds-svg.svg" alt="" width="36" height="36" />
+          <span class="text-lg font-extrabold tracking-tight text-ink">CustomBuilds</span>
+        </a>
+        <p class="mt-2 mb-4 text-sm leading-relaxed text-muted">
+          Custom controllers and accessories for PlayStation and Xbox.
+        </p>
+        <a class="action-pill action-pill-primary" routerLink="/customize">
+          Customize a controller <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <div>
+          <h2>Shop</h2>
+          <ul>
+            <li>
+              <a
+                routerLink="/customize/designs"
+                routerLinkActive="current"
+                ariaCurrentWhenActive="page"
+                >Designs</a
+              >
+            </li>
+            <li>
+              <a routerLink="/accessories" routerLinkActive="current" ariaCurrentWhenActive="page"
+                >Accessories</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2>Your purchases</h2>
+          <ul>
+            <li>
+              <a routerLink="/cart" routerLinkActive="current" ariaCurrentWhenActive="page">Cart</a>
+            </li>
+            <li>
+              <a routerLink="/orders" routerLinkActive="current" ariaCurrentWhenActive="page"
+                >Orders</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">© {{ year }} CustomBuilds</div>
+  </div>
+</footer>

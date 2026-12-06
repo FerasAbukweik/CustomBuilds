@@ -1,0 +1,38 @@
+@reference '../../../styles.css';
+
+.gallery > img {
+  @apply max-h-[32rem] aspect-square p-[8%] max-md:max-h-72;
+}
+.gallery-views button {
+  @apply border-0 bg-transparent text-sm;
+}
+.gallery-views button[aria-pressed='true'] {
+  @apply bg-graphite text-on-graphite;
+}
+.product-info h1 {
+  @apply m-0;
+}
+.product-info p {
+  @apply text-sm leading-relaxed text-muted;
+}
+.product-info details {
+  @apply w-full border-y border-graphite/12 py-3 text-sm;
+}
+.product-info summary {
+  @apply font-semibold;
+}
+.product-info details p {
+  @apply pt-2;
+}
+.purchase label {
+  @apply grid gap-1 text-xs font-semibold;
+}
+.purchase input {
+  @apply h-11 w-20 rounded-xl border-divider bg-surface-raised/80 text-center text-sm;
+}
+.purchase button {
+  @apply flex-1 whitespace-nowrap;
+}
+.related-item .media-well {
+  @apply size-16 shrink-0 rounded-xl;
+}

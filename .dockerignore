@@ -1,0 +1,12 @@
+**
+!Directory.Build.props
+!API/
+!API/**
+!Core/
+!Core/**
+!Infrastructure/
+!Infrastructure/**
+**/bin/
+**/obj/
+**/.env
+**/*.db*

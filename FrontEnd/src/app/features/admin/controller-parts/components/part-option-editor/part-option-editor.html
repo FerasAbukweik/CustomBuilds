@@ -1,0 +1,74 @@
+@let form = fields();
+<cb-drawer
+  #drawer
+  [title]="adding() ? 'Add option' : 'Edit option'"
+  [subtitle]="subtitle()"
+  (closed)="closed.emit()"
+>
+  <form [formGroup]="form" (ngSubmit)="submitted.emit()">
+    <div class="grid gap-4 px-5 py-5 sm:px-7">
+      <section class="panel grid gap-4">
+        <label class="grid gap-1.5 text-sm font-semibold"
+          >Option name
+          <input
+            formControlName="name"
+            maxlength="100"
+            class="min-h-11 rounded-xl border border-divider bg-surface-raised/75 px-3 text-base font-normal"
+          />
+        </label>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="grid gap-1.5 text-sm font-semibold"
+            >Price adjustment ($)
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              formControlName="price"
+              class="min-h-11 rounded-xl border border-divider bg-surface-raised/75 px-3 text-base font-normal"
+            />
+          </label>
+          <label class="grid gap-1.5 text-sm font-semibold"
+            >Stock quantity
+            <input
+              type="number"
+              min="0"
+              step="1"
+              formControlName="stock"
+              class="min-h-11 rounded-xl border border-divider bg-surface-raised/75 px-3 text-base font-normal"
+            />
+          </label>
+        </div>
+        <cb-catalog-image-upload
+          label="Thumbnail"
+          [image]="form.controls.thumbnail.value"
+          [disabled]="saving()"
+          [(file)]="imageFile"
+        />
+        <label
+          class="flex min-h-11 items-center gap-2 rounded-xl bg-surface-raised/45 px-3 text-sm font-semibold"
+        >
+          <input type="checkbox" formControlName="visible" class="size-4 accent-graphite" />
+          Visible in customizer
+        </label>
+      </section>
+      @if (form.dirty && form.valid) {
+        <p class="text-sm text-accent-text">Unsaved changes</p>
+      }
+      @if (error()) {
+        <p role="alert" class="text-sm text-error">{{ error() }}</p>
+      }
+    </div>
+    <footer
+      class="sticky bottom-0 flex flex-wrap justify-end gap-2 border-t border-graphite/10 bg-canvas-light px-5 py-3 sm:px-7"
+    >
+      <button type="button" class="action-pill" (click)="drawer.close()">Cancel</button>
+      <button
+        type="submit"
+        class="action-pill action-pill-primary disabled:opacity-50"
+        [disabled]="form.invalid || saving()"
+      >
+        Save changes
+      </button>
+    </footer>
+  </form>
+</cb-drawer>

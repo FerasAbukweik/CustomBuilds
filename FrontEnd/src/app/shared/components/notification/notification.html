@@ -1,0 +1,8 @@
+<div #region popover="manual" class="notification-region" role="status" aria-atomic="true">
+  @if (notification.message(); as message) {
+    <div class="notification rounded-full">
+      <span class="check" aria-hidden="true">{{ notification.isError() ? '!' : '✓' }}</span>
+      <span>{{ message }}</span>
+    </div>
+  }
+</div>

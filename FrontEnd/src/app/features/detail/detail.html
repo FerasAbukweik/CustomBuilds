@@ -1,0 +1,89 @@
+<main class="page">
+  <a
+    class="back-link mb-4 inline-flex items-center gap-2 rounded-full px-2 py-1 text-sm font-semibold text-muted hover:text-ink"
+    routerLink="/accessories"
+    ><span aria-hidden="true">←</span> Accessories</a
+  >
+  @if (p(); as item) {
+    <section class="surface-frame product-sheet grid md:grid-cols-[1.05fr_1fr]">
+      <div class="gallery media-well relative min-h-0">
+        <img
+          [src]="close() && item.detailImage ? item.detailImage : item.image"
+          [alt]="item.name"
+        />
+        @if (item.detailImage) {
+          <div
+            class="gallery-views absolute bottom-4 flex gap-1 rounded-full border border-glass-edge bg-navigation-surface p-1"
+            role="group"
+            aria-label="Product view"
+          >
+            <button [attr.aria-pressed]="!close()" (click)="close.set(false)">Product</button>
+            <button [attr.aria-pressed]="close()" (click)="close.set(true)">Texture</button>
+          </div>
+        }
+      </div>
+      <div
+        class="product-info flex flex-col items-start justify-center gap-3 p-[clamp(22px,4vw,60px)]"
+      >
+        <span class="category-label">{{ item.category }}</span>
+        <h1>{{ item.name }}</h1>
+        <strong class="price mb-2 text-2xl font-bold text-price tabular-nums">{{
+          item.price | currency
+        }}</strong>
+        <p>{{ data().compatibility }}</p>
+        @if (item.description) {
+          <p>{{ item.description }}</p>
+        }
+        @if (item.contents) {
+          <details>
+            <summary>What’s included</summary>
+            <p>{{ item.contents }}</p>
+          </details>
+        }
+        <div class="purchase mt-3 flex w-full flex-wrap items-end gap-3">
+          <label
+            >Quantity<input
+              #quantity
+              type="number"
+              min="1"
+              step="1"
+              [value]="qty()"
+              (change)="setQuantity(quantity)"
+          /></label>
+          <button class="action-pill action-pill-primary" (click)="add()">Add to cart</button>
+          @if (cartError()) {
+            <p role="alert" class="text-sm text-error">{{ cartError() }}</p>
+          }
+          @if (added()) {
+            <a class="action-pill" routerLink="/cart">View cart</a>
+          }
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="related-title">
+      <h2 id="related-title" class="mt-9">Complementary accessories</h2>
+      <div class="related grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        @for (other of related(); track other.id) {
+          <a
+            class="panel related-item flex items-center gap-4 p-2.5 text-sm hover:border-graphite/20"
+            [routerLink]="['/accessories', other.id]"
+          >
+            <span class="media-well"><img [src]="other.image" alt="" loading="lazy" /></span>
+            <span
+              ><strong>{{ other.name }}</strong
+              ><b class="block text-price">{{ other.price | currency }}</b></span
+            >
+          </a>
+        }
+      </div>
+    </section>
+  } @else if (loading()) {
+    <cb-loading-indicator label="Loading accessory…" />
+  } @else {
+    <cb-storefront-empty heading="Accessory unavailable"
+      ><a class="action-pill action-pill-primary" routerLink="/accessories"
+        >Browse accessories</a
+      ></cb-storefront-empty
+    >
+  }
+</main>

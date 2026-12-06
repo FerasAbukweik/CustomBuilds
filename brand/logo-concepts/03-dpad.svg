@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">CustomBuilds — Direction Pad</title>
+<g transform="translate(0 4)">
+<path transform="translate(0 -10)" fill="#ee7023" fill-rule="evenodd" d="M108 31H148Q158 31 158 41V71Q158 78 153 83L132 107Q128 111 124 107L103 83Q98 78 98 71V41Q98 31 108 31Z"/>
+<g transform="rotate(90 128 128)"><path fill="#262b36" fill-rule="evenodd" d="M108 33H148Q158 33 158 41V71Q158 78 153 83L132 119.37Q128 126.3 124 119.37L103 83Q98 78 98 71V41Q98 33 108 33Z"/></g>
+<g transform="rotate(180 128 128)"><path fill="#262b36" fill-rule="evenodd" d="M108 33H148Q158 33 158 41V71Q158 78 153 83L132 119.37Q128 126.3 124 119.37L103 83Q98 78 98 71V41Q98 33 108 33Z"/></g>
+<g transform="rotate(270 128 128)"><path fill="#262b36" fill-rule="evenodd" d="M108 33H148Q158 33 158 41V71Q158 78 153 83L132 119.37Q128 126.3 124 119.37L103 83Q98 78 98 71V41Q98 33 108 33Z"/></g>
+</g>
+</svg>

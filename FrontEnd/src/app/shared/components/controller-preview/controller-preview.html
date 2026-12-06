@@ -1,0 +1,10 @@
+@for (layer of displayedPreview()?.layers; track layer.key) {
+  <img
+    class="pointer-events-none absolute inset-0 size-full object-contain"
+    [src]="layer.src"
+    [class.dualsense-rear-shell]="layer.src === rearShell()"
+    [style.clip-path]="layer.clip"
+    alt=""
+    draggable="false"
+  />
+}
