@@ -5,11 +5,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://custombuilds-backend.tail10f438.ts.net/api/:path*"
+      "destination": "https://custombuilds-backend-1.tail10f438.ts.net/api/:path*"
     },
     {
       "source": "/hubs/:path*",
-      "destination": "https://custombuilds-backend.tail10f438.ts.net/hubs/:path*"
+      "destination": "https://custombuilds-backend-1.tail10f438.ts.net/hubs/:path*"
     },
     {
       "source": "/((?!api/|hubs/|assets/|.*\\.).*)",
